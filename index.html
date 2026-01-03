@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MuskelRevolution Training Guide</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .lang-content { display: none; }
+        .lang-content.active { display: block; }
+        .nav-section { scroll-margin-top: 80px; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
+        .gradient-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .sticky-nav { position: sticky; top: 0; z-index: 50; }
+        @media print { .no-print { display: none; } }
+        .tooltip-custom { position: relative; }
+        .tooltip-custom:hover::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="bg-base-200 min-h-screen">
+    <!-- Language Selector & Navigation -->
+    <div class="sticky-nav bg-base-100 shadow-lg no-print">
+        <div class="container mx-auto px-4">
+            <div class="navbar">
+                <div class="navbar-start">
+                    <div class="dropdown">
+                        <label tabindex="0" class="btn btn-ghost lg:hidden">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /></svg>
+                        </label>
+                        <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52" id="mobile-nav"></ul>
+                    </div>
+                    <a class="btn btn-ghost text-xl font-bold text-primary">💪 MuskelRevolution</a>
+                </div>
+                <div class="navbar-center hidden lg:flex">
+                    <ul class="menu menu-horizontal px-1" id="desktop-nav"></ul>
+                </div>
+                <div class="navbar-end">
+                    <select id="lang-selector" class="select select-bordered select-sm w-28" onchange="changeLanguage(this.value)">
+                        <option value="en">🇬🇧 EN</option>
+                        <option value="de">🇩🇪 DE</option>
+                        <option value="fr">🇫🇷 FR</option>
+                        <option value="it">🇮🇹 IT</option>
+                        <option value="es">🇪🇸 ES</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero gradient-header text-white py-16">
+        <div class="hero-content text-center">
+            <div class="max-w-3xl">
+                <h1 class="text-5xl font-bold mb-4" data-i18n="hero.title">Science-Based Muscle Training Guide</h1>
+                <p class="text-xl opacity-90" data-i18n="hero.subtitle">Based on "MuskelRevolution" by Prof. Dr. Marco Toigo - Evidence-based principles for optimal muscle growth</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8">
+        
+        <!-- Quick Start Cards -->
+        <section id="overview" class="nav-section mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8" data-i18n="overview.title">Quick Overview</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card bg-primary text-primary-content card-hover transition-all duration-300">
+                    <div class="card-body items-center text-center">
+                        <div class="text-4xl mb-2">🎯</div>
+                        <h3 class="card-title" data-i18n="overview.card1.title">90-120 sec</h3>
+                        <p data-i18n="overview.card1.desc">Effective Time Under Tension per exercise for optimal muscle growth</p>
+                    </div>
+                </div>
+                <div class="card bg-secondary text-secondary-content card-hover transition-all duration-300">
+                    <div class="card-body items-center text-center">
+                        <div class="text-4xl mb-2">🥩</div>
+                        <h3 class="card-title" data-i18n="overview.card2.title">1.6-2.2 g/kg</h3>
+                        <p data-i18n="overview.card2.desc">Daily protein intake per kg body mass for muscle building</p>
+                    </div>
+                </div>
+                <div class="card bg-accent text-accent-content card-hover transition-all duration-300">
+                    <div class="card-body items-center text-center">
+                        <div class="text-4xl mb-2">⚡</div>
+                        <h3 class="card-title" data-i18n="overview.card3.title">Train to Failure</h3>
+                        <p data-i18n="overview.card3.desc">Essential to recruit all motor units, especially Type 2 fibers</p>
+                    </div>
+                </div>
+                <div class="card bg-neutral text-neutral-content card-hover transition-all duration-300">
+                    <div class="card-body items-center text-center">
+                        <div class="text-4xl mb-2">🔄</div>
+                        <h3 class="card-title" data-i18n="overview.card4.title">Full Recovery</h3>
+                        <p data-i18n="overview.card4.desc">Can take weeks - respect your body's regeneration needs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Training Science -->
+        <section id="science" class="nav-section mb-12">
+            <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl mb-6 flex items-center gap-2">
+                        <span class="text-3xl">🔬</span>
+                        <span data-i18n="science.title">How Muscles Grow - The Science</span>
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Net Protein Balance -->
+                        <div class="bg-base-200 rounded-lg p-6">
+                            <h3 class="font-bold text-lg mb-3 text-primary" data-i18n="science.npb.title">Net Protein Balance (NBIL)</h3>
+                            <div class="alert alert-info mb-4">
+                                <span data-i18n="science.npb.formula">Muscle Growth = Protein Synthesis (MPS) > Protein Breakdown (MPB)</span>
+                            </div>
+                            <ul class="list-disc list-inside space-y-2 text-sm">
+                                <li data-i18n="science.npb.point1">Muscle mass increases when MPS exceeds MPB over time</li>
+                                <li data-i18n="science.npb.point2">Primary driver: acceleration of mRNA translation into protein</li>
+                                <li data-i18n="science.npb.point3">Two mechanisms: increased ribosomal efficiency OR increased ribosomal capacity</li>
+                            </ul>
+                        </div>
+
+                        <!-- Hypertrophy Types -->
+                        <div class="bg-base-200 rounded-lg p-6">
+                            <h3 class="font-bold text-lg mb-3 text-primary" data-i18n="science.hypertrophy.title">Types of Hypertrophy</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-3">
+                                    <div class="badge badge-primary badge-lg">↔️</div>
+                                    <div>
+                                        <strong data-i18n="science.hypertrophy.radial.title">Radial Hypertrophy</strong>
+                                        <p class="text-sm" data-i18n="science.hypertrophy.radial.desc">Fiber thickness increases (sarcomeres in parallel) → More maximal force</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="badge badge-secondary badge-lg">↕️</div>
+                                    <div>
+                                        <strong data-i18n="science.hypertrophy.long.title">Longitudinal Hypertrophy</strong>
+                                        <p class="text-sm" data-i18n="science.hypertrophy.long.desc">Fiber length increases (sarcomeres in series) → More velocity & ROM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Motor Unit Recruitment -->
+                        <div class="bg-base-200 rounded-lg p-6">
+                            <h3 class="font-bold text-lg mb-3 text-primary" data-i18n="science.motor.title">Motor Unit Recruitment</h3>
+                            <div class="steps steps-vertical">
+                                <div class="step step-primary" data-i18n="science.motor.step1">Type 1 (S-type) - Low threshold, first recruited</div>
+                                <div class="step step-primary" data-i18n="science.motor.step2">Type 2A (FR-type) - Medium threshold</div>
+                                <div class="step step-primary" data-i18n="science.motor.step3">Type 2X (FF-type) - High threshold, last recruited</div>
+                            </div>
+                            <div class="alert alert-warning mt-4">
+                                <span data-i18n="science.motor.key">KEY: Train to failure to recruit ALL motor units!</span>
+                            </div>
+                        </div>
+
+                        <!-- Muscle Memory -->
+                        <div class="bg-base-200 rounded-lg p-6">
+                            <h3 class="font-bold text-lg mb-3 text-primary" data-i18n="science.memory.title">Muscle Memory</h3>
+                            <p class="mb-3" data-i18n="science.memory.desc">Muscles retain added nuclei for months even during atrophy. This allows faster regaining of muscle mass upon retraining.</p>
+                            <div class="alert alert-success">
+                                <span data-i18n="science.memory.benefit">Previous training creates a permanent foundation for future gains!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Training Principles -->
+        <section id="principles" class="nav-section mb-12">
+            <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl mb-6 flex items-center gap-2">
+                        <span class="text-3xl">📋</span>
+                        <span data-i18n="principles.title">Core Training Principles</span>
+                    </h2>
+
+                    <div class="overflow-x-auto">
+                        <table class="table table-zebra w-full">
+                            <thead>
+                                <tr class="bg-primary text-primary-content">
+                                    <th data-i18n="principles.table.principle">Principle</th>
+                                    <th data-i18n="principles.table.recommendation">Recommendation</th>
+                                    <th data-i18n="principles.table.why">Why It Matters</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-bold" data-i18n="principles.tut.name">Time Under Tension</td>
+                                    <td><span class="badge badge-primary">90-120 seconds</span> <span data-i18n="principles.tut.rec">effective TUT per exercise</span></td>
+                                    <td data-i18n="principles.tut.why">Optimal duration to stimulate MPS for radial hypertrophy</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold" data-i18n="principles.failure.name">Train to Failure</td>
+                                    <td data-i18n="principles.failure.rec">Reach voluntary muscular failure on each set</td>
+                                    <td data-i18n="principles.failure.why">Ensures full motor unit recruitment (especially Type 2X fibers)</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold" data-i18n="principles.load.name">Load Selection</td>
+                                    <td data-i18n="principles.load.rec">30-90% 1RM - both work IF taken to failure</td>
+                                    <td data-i18n="principles.load.why">High loads recruit all units immediately; moderate loads recruit through fatigue</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold" data-i18n="principles.rom.name">Range of Motion</td>
+                                    <td data-i18n="principles.rom.rec">Full ROM + 2 sec pause at stretched position</td>
+                                    <td data-i18n="principles.rom.why">Triggers longitudinal hypertrophy; minimum 12 sec total stretched time</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold" data-i18n="principles.tempo.name">Movement Tempo</td>
+                                    <td data-i18n="principles.tempo.rec">Slow and controlled (especially eccentric)</td>
+                                    <td data-i18n="principles.tempo.why">Maximizes internal muscle force; avoid momentum</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold" data-i18n="principles.progressive.name">Progressive Overload</td>
+                                    <td data-i18n="principles.progressive.rec">Systematically increase resistance over time</td>
+                                    <td data-i18n="principles.progressive.why">Continuous challenge drives continued adaptation</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold" data-i18n="principles.variety.name">Exercise Variety</td>
+                                    <td data-i18n="principles.variety.rec">Multiple exercises per muscle for different functions</td>
+                                    <td data-i18n="principles.variety.why">Stimulates all neuromuscular compartments</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Force Drop Test -->
+                    <div class="alert alert-info mt-6">
+                        <div>
+                            <h4 class="font-bold" data-i18n="principles.test.title">✅ The 50% Force Drop Test</h4>
+                            <p data-i18n="principles.test.desc">After 90-120 seconds of effective TUT, you should NOT be able to perform 2-3 reps with 50% of your starting weight. Example: Start with 100kg → After proper set, can't do 2-3 reps with 50kg.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Weekly Planning -->
+        <section id="planning" class="nav-section mb-12">
+            <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl mb-6 flex items-center gap-2">
+                        <span class="text-3xl">📅</span>
+                        <span data-i18n="planning.title">Weekly Training Planning</span>
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Frequency Guidelines -->
+                        <div class="bg-base-200 rounded-lg p-6">
+                            <h3 class="font-bold text-lg mb-4 text-primary" data-i18n="planning.frequency.title">Training Frequency</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-2">
+                                    <span class="badge badge-primary">1</span>
+                                    <span data-i18n="planning.frequency.point1">Train each muscle group frequently enough to accumulate positive NBIL</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="badge badge-primary">2</span>
+                                    <span data-i18n="planning.frequency.point2">MPS elevation lasts up to 72 hours post-training</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="badge badge-primary">3</span>
+                                    <span data-i18n="planning.frequency.point3">Seniors may need higher volume/frequency to maintain hypertrophy</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="badge badge-primary">4</span>
+                                    <span data-i18n="planning.frequency.point4">1 session/week with 3 sets can even lead to continued growth</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Split vs Full Body -->
+                        <div class="bg-base-200 rounded-lg p-6">
+                            <h3 class="font-bold text-lg mb-4 text-primary" data-i18n="planning.split.title">Split vs. Full Body</h3>
+                            <div class="space-y-4">
+                                <div class="alert">
+                                    <span data-i18n="planning.split.key">The organizational form is SECONDARY - adequate stimulus is what matters!</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="text-center p-3 bg-base-100 rounded">
+                                        <strong data-i18n="planning.split.full">Full Body</strong>
+                                        <p class="text-sm" data-i18n="planning.split.full.desc">Fewer sessions/week, longer each</p>
+                                    </div>
+                                    <div class="text-center p-3 bg-base-100 rounded">
+                                        <strong data-i18n="planning.split.splitr">Split Routine</strong>
+                                        <p class="text-sm" data-i18n="planning.split.splitr.desc">More sessions/week, more exercise variety per muscle</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Concurrent Training -->
+                    <div class="mt-6 bg-warning/20 rounded-lg p-6">
+                        <h3 class="font-bold text-lg mb-4 text-warning" data-i18n="planning.concurrent.title">⚠️ Combining Strength & Cardio (Interference Effect)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-base-100 p-4 rounded">
+                                <h4 class="font-bold mb-2" data-i18n="planning.concurrent.same.title">Same Day - Different Sessions</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li data-i18n="planning.concurrent.same.point1">• Separate by at least 3 hours for same muscle groups</li>
+                                    <li data-i18n="planning.concurrent.same.point2">• HIIT in morning → Strength in evening</li>
+                                </ul>
+                            </div>
+                            <div class="bg-base-100 p-4 rounded">
+                                <h4 class="font-bold mb-2" data-i18n="planning.concurrent.session.title">Same Session</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li data-i18n="planning.concurrent.session.point1">• Low-intensity cardio: Do BEFORE strength</li>
+                                    <li data-i18n="planning.concurrent.session.point2">• HIIT + Split: Use DIFFERENT muscle groups; strength first</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Exercise Execution -->
+        <section id="execution" class="nav-section mb-12">
+            <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl mb-6 flex items-center gap-2">
+                        <span class="text-3xl">🏋️</span>
+                        <span data-i18n="execution.title">Exercise Execution</span>
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Contraction Types -->
+                        <div class="bg-gradient-to-br from-primary/10 to-primary/5 rounded-lg p-6">
+                            <h3 class="font-bold text-lg mb-4" data-i18n="execution.contractions.title">Three Contraction Types</h3>
+                            <div class="space-y-3">
+                                <div class="bg-base-100 p-3 rounded shadow">
+                                    <strong data-i18n="execution.contractions.mio">Miometric (Concentric)</strong>
+                                    <p class="text-sm" data-i18n="execution.contractions.mio.desc">Muscle shortens while producing force</p>
+                                </div>
+                                <div class="bg-base-100 p-3 rounded shadow">
+                                    <strong data-i18n="execution.contractions.plio">Pliometric (Eccentric)</strong>
+                                    <p class="text-sm" data-i18n="execution.contractions.plio.desc">Muscle lengthens while producing force - HIGHEST force potential!</p>
+                                </div>
+                                <div class="bg-base-100 p-3 rounded shadow">
+                                    <strong data-i18n="execution.contractions.iso">Isometric</strong>
+                                    <p class="text-sm" data-i18n="execution.contractions.iso.desc">Muscle produces force without length change</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Movement Speed -->
+                        <div class="bg-gradient-to-br from-secondary/10 to-secondary/5 rounded-lg p-6">
+                            <h3 class="font-bold text-lg mb-4" data-i18n="execution.speed.title">Movement Speed</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-xl">⬆️</span>
+                                    <div>
+                                        <strong data-i18n="execution.speed.con">Concentric (lifting)</strong>
+                                        <p class="text-sm" data-i18n="execution.speed.con.desc">Slow - maximize internal force</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-xl">⬇️</span>
+                                    <div>
+                                        <strong data-i18n="execution.speed.ecc">Eccentric (lowering)</strong>
+                                        <p class="text-sm" data-i18n="execution.speed.ecc.desc">Slow & controlled (e.g., 10 sec negative)</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-xl">⏸️</span>
+                                    <div>
+                                        <strong data-i18n="execution.speed.pause">Stretched Position</strong>
+                                        <p class="text-sm" data-i18n="execution.speed.pause.desc">2 second isometric hold</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- ROM Guidelines -->
+                        <div class="bg-gradient-to-br from-accent/10 to-accent/5 rounded-lg p-6">
+                            <h3 class="font-bold text-lg mb-4" data-i18n="execution.rom.title">Range of Motion</h3>
+                            <div class="space-y-3">
+                                <div class="alert alert-success py-2">
+                                    <span data-i18n="execution.rom.full">✓ Full ROM through complete movement</span>
+                                </div>
+                                <div class="alert alert-success py-2">
+                                    <span data-i18n="execution.rom.stretch">✓ Train at "unusually long" muscle lengths</span>
+                                </div>
+                                <div class="alert alert-success py-2">
+                                    <span data-i18n="execution.rom.time">✓ Minimum 12 sec total in stretched position</span>
+                                </div>
+                                <div class="alert alert-error py-2">
+                                    <span data-i18n="execution.rom.avoid">✗ Avoid momentum/swinging</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exercise Selection -->
+                    <div class="mt-6 bg-base-200 rounded-lg p-6">
+                        <h3 class="font-bold text-lg mb-4" data-i18n="execution.selection.title">Exercise Selection Criteria</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div class="text-center">
+                                <div class="text-3xl mb-2">🎯</div>
+                                <strong data-i18n="execution.selection.feel">Feel the Muscle</strong>
+                                <p class="text-sm" data-i18n="execution.selection.feel.desc">Choose exercises where you feel the target muscle most</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl mb-2">🔄</div>
+                                <strong data-i18n="execution.selection.function">All Functions</strong>
+                                <p class="text-sm" data-i18n="execution.selection.function.desc">Train muscles in all their movement tasks</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl mb-2">🛡️</div>
+                                <strong data-i18n="execution.selection.safety">Safety First</strong>
+                                <p class="text-sm" data-i18n="execution.selection.safety.desc">Prioritize safe, efficient muscle fatigue</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl mb-2">👤</div>
+                                <strong data-i18n="execution.selection.individual">Individual Fit</strong>
+                                <p class="text-sm" data-i18n="execution.selection.individual.desc">No "best" exercise - depends on YOUR anatomy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Recovery -->
+        <section id="recovery" class="nav-section mb-12">
+            <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl mb-6 flex items-center gap-2">
+                        <span class="text-3xl">😴</span>
+                        <span data-i18n="recovery.title">Recovery & Regeneration</span>
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Recovery Facts -->
+                        <div>
+                            <h3 class="font-bold text-lg mb-4 text-primary" data-i18n="recovery.facts.title">Key Recovery Facts</h3>
+                            <div class="space-y-3">
+                                <div class="alert">
+                                    <span data-i18n="recovery.facts.weeks">⏰ Full muscle recovery from microtrauma can take WEEKS (even if soreness goes in 4 days)</span>
+                                </div>
+                                <div class="alert">
+                                    <span data-i18n="recovery.facts.mps">📈 MPS elevation lasts up to 72 hours post-training</span>
+                                </div>
+                                <div class="alert">
+                                    <span data-i18n="recovery.facts.sore">⚠️ Training sore muscles intensely can replace muscle with fat/connective tissue!</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Overtraining Signs -->
+                        <div>
+                            <h3 class="font-bold text-lg mb-4 text-error" data-i18n="recovery.overtraining.title">⚠️ Overtraining Signs</h3>
+                            <ul class="space-y-2">
+                                <li class="flex items-center gap-2">
+                                    <span class="badge badge-error">!</span>
+                                    <span data-i18n="recovery.overtraining.sign1">Reduced protein synthesis</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="badge badge-error">!</span>
+                                    <span data-i18n="recovery.overtraining.sign2">Performance plateau or decrease</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="badge badge-error">!</span>
+                                    <span data-i18n="recovery.overtraining.sign3">Chronic fatigue & exhaustion</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="badge badge-error">!</span>
+                                    <span data-i18n="recovery.overtraining.sign4">Increased susceptibility to infections</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="badge badge-error">!</span>
+                                    <span data-i18n="recovery.overtraining.sign5">Increased injury risk</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Deload Strategies -->
+                    <div class="mt-6 bg-success/10 rounded-lg p-6">
+                        <h3 class="font-bold text-lg mb-4 text-success" data-i18n="recovery.deload.title">✅ Recovery Strategies</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-base-100 p-4 rounded">
+                                <strong data-i18n="recovery.deload.sore.title">When Sore</strong>
+                                <p class="text-sm" data-i18n="recovery.deload.sore.desc">Only light, concentric activity (e.g., easy cycling). Avoid same intensity that caused soreness.</p>
+                            </div>
+                            <div class="bg-base-100 p-4 rounded">
+                                <strong data-i18n="recovery.deload.maintain.title">Maintenance Phase</strong>
+                                <p class="text-sm" data-i18n="recovery.deload.maintain.desc">Even 1/9 of original volume (1 session/week, 1 set/exercise) can MAINTAIN gains for 32+ weeks!</p>
+                            </div>
+                            <div class="bg-base-100 p-4 rounded">
+                                <strong data-i18n="recovery.deload.reduced.title">Reduced Volume Growth</strong>
+                                <p class="text-sm" data-i18n="recovery.deload.reduced.desc">1/3 volume (1 session/week, 3 sets/exercise) can still drive further Type 2 fiber growth.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Nutrition -->
+        <section id="nutrition" class="nav-section mb-12">
+            <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl mb-6 flex items-center gap-2">
+                        <span class="text-3xl">🥗</span>
+                        <span data-i18n="nutrition.title">Nutrition for Muscle Growth</span>
+                    </h2>
+
+                    <!-- Protein Calculator -->
+                    <div class="bg-primary/10 rounded-lg p-6 mb-6">
+                        <h3 class="font-bold text-lg mb-4" data-i18n="nutrition.calc.title">🧮 Protein Calculator</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                            <div>
+                                <label class="label" data-i18n="nutrition.calc.weight">Your Body Weight (kg)</label>
+                                <input type="number" id="bodyWeight" class="input input-bordered w-full" value="75" min="30" max="200">
+                            </div>
+                            <div>
+                                <label class="label" data-i18n="nutrition.calc.age">Age Group</label>
+                                <select id="ageGroup" class="select select-bordered w-full">
+                                    <option value="young" data-i18n="nutrition.calc.young">Young Adult (18-50)</option>
+                                    <option value="senior" data-i18n="nutrition.calc.senior">Senior (50+)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" onclick="calculateProtein()" data-i18n="nutrition.calc.button">Calculate</button>
+                        </div>
+                        <div id="proteinResult" class="mt-4 hidden">
+                            <div class="stats shadow w-full">
+                                <div class="stat">
+                                    <div class="stat-title" data-i18n="nutrition.calc.daily">Daily Protein</div>
+                                    <div class="stat-value text-primary" id="dailyProtein">120-165g</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-title" data-i18n="nutrition.calc.permeal">Per Meal</div>
+                                    <div class="stat-value text-secondary" id="perMealProtein">30g</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-title" data-i18n="nutrition.calc.presleep">Pre-Sleep</div>
+                                    <div class="stat-value text-accent" id="preSleepProtein">40g</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Protein Guidelines -->
+                        <div class="bg-base-200 rounded-lg p-6">
+                            <h3 class="font-bold text-lg mb-4 text-primary" data-i18n="nutrition.protein.title">Protein Guidelines</h3>
+                            <table class="table table-sm">
+                                <tbody>
+                                    <tr>
+                                        <td class="font-bold" data-i18n="nutrition.protein.daily">Daily Total</td>
+                                        <td>1.6 - 2.2 g/kg <span data-i18n="nutrition.protein.bm">body mass</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-bold" data-i18n="nutrition.protein.meal">Per Meal (Young)</td>
+                                        <td>0.24 - 0.3 g/kg BM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-bold" data-i18n="nutrition.protein.mealsenior">Per Meal (Senior)</td>
+                                        <td>0.4 - 0.5 g/kg BM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-bold" data-i18n="nutrition.protein.presleep">Pre-Sleep</td>
+                                        <td>≥40g <span data-i18n="nutrition.protein.presleeptime">(1-3h before bed)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-bold" data-i18n="nutrition.protein.spacing">Meal Spacing</td>
+                                        <td data-i18n="nutrition.protein.spacingval">3-5 hours apart</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-bold" data-i18n="nutrition.protein.leucine">Leucine Target</td>
+                                        <td data-i18n="nutrition.protein.leucineval">~2g per meal</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Timing -->
+                        <div class="bg-base-200 rounded-lg p-6">
+                            <h3 class="font-bold text-lg mb-4 text-primary" data-i18n="nutrition.timing.title">Nutrient Timing</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <strong data-i18n="nutrition.timing.pre">Pre-Workout</strong>
+                                    <p class="text-sm" data-i18n="nutrition.timing.pre.desc">MPS is suppressed during high-intensity training - protein immediately before is largely ineffective</p>
+                                </div>
+                                <div>
+                                    <strong data-i18n="nutrition.timing.post">Post-Workout</strong>
+                                    <p class="text-sm" data-i18n="nutrition.timing.post.desc">Consume protein immediately after training for synergistic MPS effect</p>
+                                </div>
+                                <div>
+                                    <strong data-i18n="nutrition.timing.carbs">Carbohydrates</strong>
+                                    <p class="text-sm" data-i18n="nutrition.timing.carbs.desc">Not required for MPS if protein is sufficient. Main role: glycogen replenishment (1g/kg/hour post-training)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Protein Quality -->
+                    <div class="mt-6 alert alert-info">
+                        <div>
+                            <h4 class="font-bold" data-i18n="nutrition.quality.title">📊 Protein Quality Matters</h4>
+                            <p data-i18n="nutrition.quality.desc">Prioritize high-quality sources with high DIAAS scores. Dairy proteins generally score higher than plant proteins. Choose natural products without unnecessary additives. For plant-based diets, higher amounts may be needed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Common Mistakes -->
+        <section id="mistakes" class="nav-section mb-12">
+            <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl mb-6 flex items-center gap-2">
+                        <span class="text-3xl">❌</span>
+                        <span data-i18n="mistakes.title">Common Mistakes to Avoid</span>
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Training Mistakes -->
+                        <div class="bg-error/10 rounded-lg p-6">
+                            <h3 class="font-bold text-lg mb-4 text-error" data-i18n="mistakes.training.title">🏋️ Training Mistakes</h3>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.training.m1">Using momentum instead of controlled movement</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.training.m2">Believing "basic exercises" are universally best</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.training.m3">Expecting fast training makes muscles faster</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.training.m4">Stretching to prevent soreness (not effective)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.training.m5">Training intensely while sore</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.training.m6">Focusing on reps instead of time under tension</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.training.m7">Copying elite athletes' programs blindly</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Nutrition Mistakes -->
+                        <div class="bg-warning/10 rounded-lg p-6">
+                            <h3 class="font-bold text-lg mb-4 text-warning" data-i18n="mistakes.nutrition.title">🥗 Nutrition Mistakes</h3>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.nutrition.m1">Assuming weight gain = muscle gain</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.nutrition.m2">Believing in spot reduction (local fat burning)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.nutrition.m3">Underestimating protein needs</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.nutrition.m4">Relying on mass gainers (often lead to fat)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.nutrition.m5">Protein during high-intensity training</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.nutrition.m6">Thinking carbs are essential for MPS</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Recovery Mistakes -->
+                        <div class="bg-info/10 rounded-lg p-6">
+                            <h3 class="font-bold text-lg mb-4 text-info" data-i18n="mistakes.recovery.title">😴 Recovery Mistakes</h3>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.recovery.m1">Insufficient recovery between sessions</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.recovery.m2">Thinking no soreness = full recovery</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.recovery.m3">Not replenishing glycogen after training</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.recovery.m4">Believing "more is always better"</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>❌</span>
+                                    <span data-i18n="mistakes.recovery.m5">Ignoring overtraining signs</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Training Plan Creator -->
+        <section id="planner" class="nav-section mb-12">
+            <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl mb-6 flex items-center gap-2">
+                        <span class="text-3xl">📝</span>
+                        <span data-i18n="planner.title">Training Plan Creator</span>
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Settings -->
+                        <div class="bg-base-200 rounded-lg p-6">
+                            <h3 class="font-bold mb-4" data-i18n="planner.settings">Settings</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="label" data-i18n="planner.type">Training Type</label>
+                                    <select id="trainingType" class="select select-bordered w-full">
+                                        <option value="fullbody" data-i18n="planner.fullbody">Full Body</option>
+                                        <option value="upper-lower" data-i18n="planner.upperlower">Upper/Lower Split</option>
+                                        <option value="push-pull-legs" data-i18n="planner.ppl">Push/Pull/Legs</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="label" data-i18n="planner.days">Days per Week</label>
+                                    <input type="range" id="daysPerWeek" min="2" max="6" value="3" class="range range-primary" oninput="updateDaysLabel()">
+                                    <div class="text-center font-bold" id="daysLabel">3</div>
+                                </div>
+                                <div>
+                                    <label class="label" data-i18n="planner.level">Experience Level</label>
+                                    <select id="expLevel" class="select select-bordered w-full">
+                                        <option value="beginner" data-i18n="planner.beginner">Beginner</option>
+                                        <option value="intermediate" data-i18n="planner.intermediate">Intermediate</option>
+                                        <option value="advanced" data-i18n="planner.advanced">Advanced</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-primary w-full" onclick="generatePlan()" data-i18n="planner.generate">Generate Plan</button>
+                            </div>
+                        </div>
+
+                        <!-- Generated Plan -->
+                        <div class="lg:col-span-2 bg-base-200 rounded-lg p-6">
+                            <h3 class="font-bold mb-4" data-i18n="planner.yourplan">Your Training Plan</h3>
+                            <div id="generatedPlan" class="space-y-4">
+                                <p class="text-center text-gray-500" data-i18n="planner.clickgenerate">Click "Generate Plan" to create your personalized training plan</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Reminders -->
+                    <div class="mt-6 bg-success/10 rounded-lg p-6">
+                        <h3 class="font-bold mb-4" data-i18n="planner.reminders.title">📌 Key Reminders for Every Workout</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                            <div class="flex items-start gap-2">
+                                <span>✅</span>
+                                <span data-i18n="planner.reminders.r1">90-120 sec effective TUT per exercise</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span>✅</span>
+                                <span data-i18n="planner.reminders.r2">Train to voluntary failure</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span>✅</span>
+                                <span data-i18n="planner.reminders.r3">2 sec pause at stretched position</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span>✅</span>
+                                <span data-i18n="planner.reminders.r4">Slow, controlled movement</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span>✅</span>
+                                <span data-i18n="planner.reminders.r5">Full range of motion</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span>✅</span>
+                                <span data-i18n="planner.reminders.r6">Progressive overload over time</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span>✅</span>
+                                <span data-i18n="planner.reminders.r7">Protein immediately post-workout</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span>✅</span>
+                                <span data-i18n="planner.reminders.r8">Respect recovery needs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-8 text-gray-500">
+            <p data-i18n="footer.based">Based on "MuskelRevolution" by Prof. Dr. Marco Toigo</p>
+            <p class="text-sm mt-2" data-i18n="footer.disclaimer">This guide summarizes scientific principles from the book. Always consult a healthcare professional before starting any training program.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Translations
+        const translations = {
+            en: {
+                "hero.title": "Science-Based Muscle Training Guide",
+                "hero.subtitle": "Based on \"MuskelRevolution\" by Prof. Dr. Marco Toigo - Evidence-based principles for optimal muscle growth",
+                "nav.overview": "Overview",
+                "nav.science": "Science",
+                "nav.principles": "Principles",
+                "nav.planning": "Planning",
+                "nav.execution": "Execution",
+                "nav.recovery": "Recovery",
+                "nav.nutrition": "Nutrition",
+                "nav.mistakes": "Mistakes",
+                "nav.planner": "Planner",
+                "overview.title": "Quick Overview",
+                "overview.card1.title": "90-120 sec",
+                "overview.card1.desc": "Effective Time Under Tension per exercise for optimal muscle growth",
+                "overview.card2.title": "1.6-2.2 g/kg",
+                "overview.card2.desc": "Daily protein intake per kg body mass for muscle building",
+                "overview.card3.title": "Train to Failure",
+                "overview.card3.desc": "Essential to recruit all motor units, especially Type 2 fibers",
+                "overview.card4.title": "Full Recovery",
+                "overview.card4.desc": "Can take weeks - respect your body's regeneration needs",
+                "science.title": "How Muscles Grow - The Science",
+                "science.npb.title": "Net Protein Balance (NBIL)",
+                "science.npb.formula": "Muscle Growth = Protein Synthesis (MPS) > Protein Breakdown (MPB)",
+                "science.npb.point1": "Muscle mass increases when MPS exceeds MPB over time",
+                "science.npb.point2": "Primary driver: acceleration of mRNA translation into protein",
+                "science.npb.point3": "Two mechanisms: increased ribosomal efficiency OR increased ribosomal capacity",
+                "science.hypertrophy.title": "Types of Hypertrophy",
+                "science.hypertrophy.radial.title": "Radial Hypertrophy",
+                "science.hypertrophy.radial.desc": "Fiber thickness increases (sarcomeres in parallel) → More maximal force",
+                "science.hypertrophy.long.title": "Longitudinal Hypertrophy",
+                "science.hypertrophy.long.desc": "Fiber length increases (sarcomeres in series) → More velocity & ROM",
+                "science.motor.title": "Motor Unit Recruitment",
+                "science.motor.step1": "Type 1 (S-type) - Low threshold, first recruited",
+                "science.motor.step2": "Type 2A (FR-type) - Medium threshold",
+                "science.motor.step3": "Type 2X (FF-type) - High threshold, last recruited",
+                "science.motor.key": "KEY: Train to failure to recruit ALL motor units!",
+                "science.memory.title": "Muscle Memory",
+                "science.memory.desc": "Muscles retain added nuclei for months even during atrophy. This allows faster regaining of muscle mass upon retraining.",
+                "science.memory.benefit": "Previous training creates a permanent foundation for future gains!",
+                "principles.title": "Core Training Principles",
+                "principles.table.principle": "Principle",
+                "principles.table.recommendation": "Recommendation",
+                "principles.table.why": "Why It Matters",
+                "principles.tut.name": "Time Under Tension",
+                "principles.tut.rec": "effective TUT per exercise",
+                "principles.tut.why": "Optimal duration to stimulate MPS for radial hypertrophy",
+                "principles.failure.name": "Train to Failure",
+                "principles.failure.rec": "Reach voluntary muscular failure on each set",
+                "principles.failure.why": "Ensures full motor unit recruitment (especially Type 2X fibers)",
+                "principles.load.name": "Load Selection",
+                "principles.load.rec": "30-90% 1RM - both work IF taken to failure",
+                "principles.load.why": "High loads recruit all units immediately; moderate loads recruit through fatigue",
+                "principles.rom.name": "Range of Motion",
+                "principles.rom.rec": "Full ROM + 2 sec pause at stretched position",
+                "principles.rom.why": "Triggers longitudinal hypertrophy; minimum 12 sec total stretched time",
+                "principles.tempo.name": "Movement Tempo",
+                "principles.tempo.rec": "Slow and controlled (especially eccentric)",
+                "principles.tempo.why": "Maximizes internal muscle force; avoid momentum",
+                "principles.progressive.name": "Progressive Overload",
+                "principles.progressive.rec": "Systematically increase resistance over time",
+                "principles.progressive.why": "Continuous challenge drives continued adaptation",
+                "principles.variety.name": "Exercise Variety",
+                "principles.variety.rec": "Multiple exercises per muscle for different functions",
+                "principles.variety.why": "Stimulates all neuromuscular compartments",
+                "principles.test.title": "✅ The 50% Force Drop Test",
+                "principles.test.desc": "After 90-120 seconds of effective TUT, you should NOT be able to perform 2-3 reps with 50% of your starting weight. Example: Start with 100kg → After proper set, can't do 2-3 reps with 50kg.",
+                "planning.title": "Weekly Training Planning",
+                "planning.frequency.title": "Training Frequency",
+                "planning.frequency.point1": "Train each muscle group frequently enough to accumulate positive NBIL",
+                "planning.frequency.point2": "MPS elevation lasts up to 72 hours post-training",
+                "planning.frequency.point3": "Seniors may need higher volume/frequency to maintain hypertrophy",
+                "planning.frequency.point4": "1 session/week with 3 sets can even lead to continued growth",
+                "planning.split.title": "Split vs. Full Body",
+                "planning.split.key": "The organizational form is SECONDARY - adequate stimulus is what matters!",
+                "planning.split.full": "Full Body",
+                "planning.split.full.desc": "Fewer sessions/week, longer each",
+                "planning.split.splitr": "Split Routine",
+                "planning.split.splitr.desc": "More sessions/week, more exercise variety per muscle",
+                "planning.concurrent.title": "⚠️ Combining Strength & Cardio (Interference Effect)",
+                "planning.concurrent.same.title": "Same Day - Different Sessions",
+                "planning.concurrent.same.point1": "• Separate by at least 3 hours for same muscle groups",
+                "planning.concurrent.same.point2": "• HIIT in morning → Strength in evening",
+                "planning.concurrent.session.title": "Same Session",
+                "planning.concurrent.session.point1": "• Low-intensity cardio: Do BEFORE strength",
+                "planning.concurrent.session.point2": "• HIIT + Split: Use DIFFERENT muscle groups; strength first",
+                "execution.title": "Exercise Execution",
+                "execution.contractions.title": "Three Contraction Types",
+                "execution.contractions.mio": "Miometric (Concentric)",
+                "execution.contractions.mio.desc": "Muscle shortens while producing force",
+                "execution.contractions.plio": "Pliometric (Eccentric)",
+                "execution.contractions.plio.desc": "Muscle lengthens while producing force - HIGHEST force potential!",
+                "execution.contractions.iso": "Isometric",
+                "execution.contractions.iso.desc": "Muscle produces force without length change",
+                "execution.speed.title": "Movement Speed",
+                "execution.speed.con": "Concentric (lifting)",
+                "execution.speed.con.desc": "Slow - maximize internal force",
+                "execution.speed.ecc": "Eccentric (lowering)",
+                "execution.speed.ecc.desc": "Slow & controlled (e.g., 10 sec negative)",
+                "execution.speed.pause": "Stretched Position",
+                "execution.speed.pause.desc": "2 second isometric hold",
+                "execution.rom.title": "Range of Motion",
+                "execution.rom.full": "✓ Full ROM through complete movement",
+                "execution.rom.stretch": "✓ Train at \"unusually long\" muscle lengths",
+                "execution.rom.time": "✓ Minimum 12 sec total in stretched position",
+                "execution.rom.avoid": "✗ Avoid momentum/swinging",
+                "execution.selection.title": "Exercise Selection Criteria",
+                "execution.selection.feel": "Feel the Muscle",
+                "execution.selection.feel.desc": "Choose exercises where you feel the target muscle most",
+                "execution.selection.function": "All Functions",
+                "execution.selection.function.desc": "Train muscles in all their movement tasks",
+                "execution.selection.safety": "Safety First",
+                "execution.selection.safety.desc": "Prioritize safe, efficient muscle fatigue",
+                "execution.selection.individual": "Individual Fit",
+                "execution.selection.individual.desc": "No \"best\" exercise - depends on YOUR anatomy",
+                "recovery.title": "Recovery & Regeneration",
+                "recovery.facts.title": "Key Recovery Facts",
+                "recovery.facts.weeks": "⏰ Full muscle recovery from microtrauma can take WEEKS (even if soreness goes in 4 days)",
+                "recovery.facts.mps": "📈 MPS elevation lasts up to 72 hours post-training",
+                "recovery.facts.sore": "⚠️ Training sore muscles intensely can replace muscle with fat/connective tissue!",
+                "recovery.overtraining.title": "⚠️ Overtraining Signs",
+                "recovery.overtraining.sign1": "Reduced protein synthesis",
+                "recovery.overtraining.sign2": "Performance plateau or decrease",
+                "recovery.overtraining.sign3": "Chronic fatigue & exhaustion",
+                "recovery.overtraining.sign4": "Increased susceptibility to infections",
+                "recovery.overtraining.sign5": "Increased injury risk",
+                "recovery.deload.title": "✅ Recovery Strategies",
+                "recovery.deload.sore.title": "When Sore",
+                "recovery.deload.sore.desc": "Only light, concentric activity (e.g., easy cycling). Avoid same intensity that caused soreness.",
+                "recovery.deload.maintain.title": "Maintenance Phase",
+                "recovery.deload.maintain.desc": "Even 1/9 of original volume (1 session/week, 1 set/exercise) can MAINTAIN gains for 32+ weeks!",
+                "recovery.deload.reduced.title": "Reduced Volume Growth",
+                "recovery.deload.reduced.desc": "1/3 volume (1 session/week, 3 sets/exercise) can still drive further Type 2 fiber growth.",
+                "nutrition.title": "Nutrition for Muscle Growth",
+                "nutrition.calc.title": "🧮 Protein Calculator",
+                "nutrition.calc.weight": "Your Body Weight (kg)",
+                "nutrition.calc.age": "Age Group",
+                "nutrition.calc.young": "Young Adult (18-50)",
+                "nutrition.calc.senior": "Senior (50+)",
+                "nutrition.calc.button": "Calculate",
+                "nutrition.calc.daily": "Daily Protein",
+                "nutrition.calc.permeal": "Per Meal",
+                "nutrition.calc.presleep": "Pre-Sleep",
+                "nutrition.protein.title": "Protein Guidelines",
+                "nutrition.protein.daily": "Daily Total",
+                "nutrition.protein.bm": "body mass",
+                "nutrition.protein.meal": "Per Meal (Young)",
+                "nutrition.protein.mealsenior": "Per Meal (Senior)",
+                "nutrition.protein.presleep": "Pre-Sleep",
+                "nutrition.protein.presleeptime": "(1-3h before bed)",
+                "nutrition.protein.spacing": "Meal Spacing",
+                "nutrition.protein.spacingval": "3-5 hours apart",
+                "nutrition.protein.leucine": "Leucine Target",
+                "nutrition.protein.leucineval": "~2g per meal",
+                "nutrition.timing.title": "Nutrient Timing",
+                "nutrition.timing.pre": "Pre-Workout",
+                "nutrition.timing.pre.desc": "MPS is suppressed during high-intensity training - protein immediately before is largely ineffective",
+                "nutrition.timing.post": "Post-Workout",
+                "nutrition.timing.post.desc": "Consume protein immediately after training for synergistic MPS effect",
+                "nutrition.timing.carbs": "Carbohydrates",
+                "nutrition.timing.carbs.desc": "Not required for MPS if protein is sufficient. Main role: glycogen replenishment (1g/kg/hour post-training)",
+                "nutrition.quality.title": "📊 Protein Quality Matters",
+                "nutrition.quality.desc": "Prioritize high-quality sources with high DIAAS scores. Dairy proteins generally score higher than plant proteins. Choose natural products without unnecessary additives. For plant-based diets, higher amounts may be needed.",
+                "mistakes.title": "Common Mistakes to Avoid",
+                "mistakes.training.title": "🏋️ Training Mistakes",
+                "mistakes.training.m1": "Using momentum instead of controlled movement",
+                "mistakes.training.m2": "Believing \"basic exercises\" are universally best",
+                "mistakes.training.m3": "Expecting fast training makes muscles faster",
+                "mistakes.training.m4": "Stretching to prevent soreness (not effective)",
+                "mistakes.training.m5": "Training intensely while sore",
+                "mistakes.training.m6": "Focusing on reps instead of time under tension",
+                "mistakes.training.m7": "Copying elite athletes' programs blindly",
+                "mistakes.nutrition.title": "🥗 Nutrition Mistakes",
+                "mistakes.nutrition.m1": "Assuming weight gain = muscle gain",
+                "mistakes.nutrition.m2": "Believing in spot reduction (local fat burning)",
+                "mistakes.nutrition.m3": "Underestimating protein needs",
+                "mistakes.nutrition.m4": "Relying on mass gainers (often lead to fat)",
+                "mistakes.nutrition.m5": "Protein during high-intensity training",
+                "mistakes.nutrition.m6": "Thinking carbs are essential for MPS",
+                "mistakes.recovery.title": "😴 Recovery Mistakes",
+                "mistakes.recovery.m1": "Insufficient recovery between sessions",
+                "mistakes.recovery.m2": "Thinking no soreness = full recovery",
+                "mistakes.recovery.m3": "Not replenishing glycogen after training",
+                "mistakes.recovery.m4": "Believing \"more is always better\"",
+                "mistakes.recovery.m5": "Ignoring overtraining signs",
+                "planner.title": "Training Plan Creator",
+                "planner.settings": "Settings",
+                "planner.type": "Training Type",
+                "planner.fullbody": "Full Body",
+                "planner.upperlower": "Upper/Lower Split",
+                "planner.ppl": "Push/Pull/Legs",
+                "planner.days": "Days per Week",
+                "planner.level": "Experience Level",
+                "planner.beginner": "Beginner",
+                "planner.intermediate": "Intermediate",
+                "planner.advanced": "Advanced",
+                "planner.generate": "Generate Plan",
+                "planner.yourplan": "Your Training Plan",
+                "planner.clickgenerate": "Click \"Generate Plan\" to create your personalized training plan",
+                "planner.reminders.title": "📌 Key Reminders for Every Workout",
+                "planner.reminders.r1": "90-120 sec effective TUT per exercise",
+                "planner.reminders.r2": "Train to voluntary failure",
+                "planner.reminders.r3": "2 sec pause at stretched position",
+                "planner.reminders.r4": "Slow, controlled movement",
+                "planner.reminders.r5": "Full range of motion",
+                "planner.reminders.r6": "Progressive overload over time",
+                "planner.reminders.r7": "Protein immediately post-workout",
+                "planner.reminders.r8": "Respect recovery needs",
+                "footer.based": "Based on \"MuskelRevolution\" by Prof. Dr. Marco Toigo",
+                "footer.disclaimer": "This guide summarizes scientific principles from the book. Always consult a healthcare professional before starting any training program.",
+                "planner.day": "Day",
+                "planner.rest": "Rest Day",
+                "planner.exercises": "exercises",
+                "planner.sets": "sets",
+                "planner.tut": "TUT: 90-120s"
+            },
+            de: {
+                "hero.title": "Wissenschaftsbasierter Muskeltraining-Leitfaden",
+                "hero.subtitle": "Basierend auf \"MuskelRevolution\" von Prof. Dr. Marco Toigo - Evidenzbasierte Prinzipien für optimales Muskelwachstum",
+                "nav.overview": "Überblick",
+                "nav.science": "Wissenschaft",
+                "nav.principles": "Prinzipien",
+                "nav.planning": "Planung",
+                "nav.execution": "Ausführung",
+                "nav.recovery": "Erholung",
+                "nav.nutrition": "Ernährung",
+                "nav.mistakes": "Fehler",
+                "nav.planner": "Planer",
+                "overview.title": "Schnellübersicht",
+                "overview.card1.title": "90-120 Sek",
+                "overview.card1.desc": "Effektive Zeit unter Spannung pro Übung für optimales Muskelwachstum",
+                "overview.card2.title": "1,6-2,2 g/kg",
+                "overview.card2.desc": "Tägliche Proteinzufuhr pro kg Körpergewicht für Muskelaufbau",
+                "overview.card3.title": "Bis zum Versagen",
+                "overview.card3.desc": "Unverzichtbar zur Rekrutierung aller motorischen Einheiten, besonders Typ-2-Fasern",
+                "overview.card4.title": "Vollständige Erholung",
+                "overview.card4.desc": "Kann Wochen dauern - respektiere die Regenerationsbedürfnisse deines Körpers",
+                "science.title": "Wie Muskeln wachsen - Die Wissenschaft",
+                "science.npb.title": "Netto-Proteinbilanz (NBIL)",
+                "science.npb.formula": "Muskelwachstum = Proteinsynthese (MPS) > Proteinabbau (MPB)",
+                "science.npb.point1": "Muskelmasse steigt, wenn MPS über die Zeit MPB übersteigt",
+                "science.npb.point2": "Haupttreiber: Beschleunigung der mRNA-Translation in Protein",
+                "science.npb.point3": "Zwei Mechanismen: erhöhte ribosomale Effizienz ODER erhöhte ribosomale Kapazität",
+                "science.hypertrophy.title": "Arten der Hypertrophie",
+                "science.hypertrophy.radial.title": "Radiale Hypertrophie",
+                "science.hypertrophy.radial.desc": "Faserdicke nimmt zu (Sarkomere parallel) → Mehr maximale Kraft",
+                "science.hypertrophy.long.title": "Longitudinale Hypertrophie",
+                "science.hypertrophy.long.desc": "Faserlänge nimmt zu (Sarkomere in Serie) → Mehr Geschwindigkeit & ROM",
+                "science.motor.title": "Rekrutierung motorischer Einheiten",
+                "science.motor.step1": "Typ 1 (S-Typ) - Niedrige Schwelle, zuerst rekrutiert",
+                "science.motor.step2": "Typ 2A (FR-Typ) - Mittlere Schwelle",
+                "science.motor.step3": "Typ 2X (FF-Typ) - Hohe Schwelle, zuletzt rekrutiert",
+                "science.motor.key": "WICHTIG: Bis zum Versagen trainieren, um ALLE motorischen Einheiten zu rekrutieren!",
+                "science.memory.title": "Muskelgedächtnis",
+                "science.memory.desc": "Muskeln behalten hinzugefügte Zellkerne monatelang, auch während Atrophie. Dies ermöglicht schnelleres Wiedererlangen der Muskelmasse beim erneuten Training.",
+                "science.memory.benefit": "Früheres Training schafft ein permanentes Fundament für zukünftige Zuwächse!",
+                "principles.title": "Grundlegende Trainingsprinzipien",
+                "principles.table.principle": "Prinzip",
+                "principles.table.recommendation": "Empfehlung",
+                "principles.table.why": "Warum es wichtig ist",
+                "principles.tut.name": "Zeit unter Spannung",
+                "principles.tut.rec": "effektive TUT pro Übung",
+                "principles.tut.why": "Optimale Dauer zur Stimulation der MPS für radiale Hypertrophie",
+                "principles.failure.name": "Bis zum Versagen",
+                "principles.failure.rec": "Erreiche muskuläres Versagen bei jedem Satz",
+                "principles.failure.why": "Gewährleistet vollständige Rekrutierung motorischer Einheiten (besonders Typ 2X)",
+                "principles.load.name": "Lastauswahl",
+                "principles.load.rec": "30-90% 1RM - beides funktioniert WENN bis zum Versagen",
+                "principles.load.why": "Hohe Lasten rekrutieren sofort alle Einheiten; moderate Lasten durch Ermüdung",
+                "principles.rom.name": "Bewegungsumfang",
+                "principles.rom.rec": "Voller ROM + 2 Sek Pause in gedehnter Position",
+                "principles.rom.why": "Löst longitudinale Hypertrophie aus; mind. 12 Sek Gesamtdehnzeit",
+                "principles.tempo.name": "Bewegungstempo",
+                "principles.tempo.rec": "Langsam und kontrolliert (besonders exzentrisch)",
+                "principles.tempo.why": "Maximiert innere Muskelkraft; vermeide Schwung",
+                "principles.progressive.name": "Progressive Überlastung",
+                "principles.progressive.rec": "Systematische Steigerung des Widerstands über Zeit",
+                "principles.progressive.why": "Kontinuierliche Herausforderung fördert kontinuierliche Anpassung",
+                "principles.variety.name": "Übungsvielfalt",
+                "principles.variety.rec": "Mehrere Übungen pro Muskel für verschiedene Funktionen",
+                "principles.variety.why": "Stimuliert alle neuromuskulären Kompartimente",
+                "principles.test.title": "✅ Der 50% Kraftabfall-Test",
+                "principles.test.desc": "Nach 90-120 Sekunden effektiver TUT solltest du NICHT in der Lage sein, 2-3 Wiederholungen mit 50% deines Startgewichts auszuführen. Beispiel: Start mit 100kg → Nach korrektem Satz keine 2-3 Wdh. mit 50kg möglich.",
+                "planning.title": "Wöchentliche Trainingsplanung",
+                "planning.frequency.title": "Trainingsfrequenz",
+                "planning.frequency.point1": "Trainiere jede Muskelgruppe häufig genug, um positive NBIL zu akkumulieren",
+                "planning.frequency.point2": "MPS-Erhöhung dauert bis zu 72 Stunden nach dem Training",
+                "planning.frequency.point3": "Ältere benötigen möglicherweise höheres Volumen/Frequenz für Hypertrophie",
+                "planning.frequency.point4": "1 Training/Woche mit 3 Sätzen kann sogar zu weiterem Wachstum führen",
+                "planning.split.title": "Split vs. Ganzkörper",
+                "planning.split.key": "Die Organisationsform ist ZWEITRANGIG - ausreichender Stimulus ist entscheidend!",
+                "planning.split.full": "Ganzkörper",
+                "planning.split.full.desc": "Weniger Einheiten/Woche, jeweils länger",
+                "planning.split.splitr": "Split-Routine",
+                "planning.split.splitr.desc": "Mehr Einheiten/Woche, mehr Übungsvielfalt pro Muskel",
+                "planning.concurrent.title": "⚠️ Kombination von Kraft & Ausdauer (Interferenzeffekt)",
+                "planning.concurrent.same.title": "Gleicher Tag - Verschiedene Einheiten",
+                "planning.concurrent.same.point1": "• Mind. 3 Stunden Abstand für gleiche Muskelgruppen",
+                "planning.concurrent.same.point2": "• HIIT morgens → Kraft abends",
+                "planning.concurrent.session.title": "Gleiche Einheit",
+                "planning.concurrent.session.point1": "• Niedrigintensives Cardio: VOR Kraft",
+                "planning.concurrent.session.point2": "• HIIT + Split: VERSCHIEDENE Muskelgruppen; Kraft zuerst",
+                "execution.title": "Übungsausführung",
+                "execution.contractions.title": "Drei Kontraktionstypen",
+                "execution.contractions.mio": "Miometrisch (Konzentrisch)",
+                "execution.contractions.mio.desc": "Muskel verkürzt sich bei Kraftproduktion",
+                "execution.contractions.plio": "Pliometrisch (Exzentrisch)",
+                "execution.contractions.plio.desc": "Muskel verlängert sich bei Kraftproduktion - HÖCHSTES Kraftpotenzial!",
+                "execution.contractions.iso": "Isometrisch",
+                "execution.contractions.iso.desc": "Muskel produziert Kraft ohne Längenänderung",
+                "execution.speed.title": "Bewegungsgeschwindigkeit",
+                "execution.speed.con": "Konzentrisch (Heben)",
+                "execution.speed.con.desc": "Langsam - maximiere innere Kraft",
+                "execution.speed.ecc": "Exzentrisch (Senken)",
+                "execution.speed.ecc.desc": "Langsam & kontrolliert (z.B. 10 Sek negativ)",
+                "execution.speed.pause": "Gedehnte Position",
+                "execution.speed.pause.desc": "2 Sekunden isometrisches Halten",
+                "execution.rom.title": "Bewegungsumfang",
+                "execution.rom.full": "✓ Voller ROM durch komplette Bewegung",
+                "execution.rom.stretch": "✓ Training bei \"ungewöhnlich langen\" Muskellängen",
+                "execution.rom.time": "✓ Minimum 12 Sek gesamt in gedehnter Position",
+                "execution.rom.avoid": "✗ Vermeide Schwung/Pendeln",
+                "execution.selection.title": "Übungsauswahlkriterien",
+                "execution.selection.feel": "Muskel spüren",
+                "execution.selection.feel.desc": "Wähle Übungen, bei denen du den Zielmuskel am meisten spürst",
+                "execution.selection.function": "Alle Funktionen",
+                "execution.selection.function.desc": "Trainiere Muskeln in all ihren Bewegungsaufgaben",
+                "execution.selection.safety": "Sicherheit zuerst",
+                "execution.selection.safety.desc": "Priorisiere sichere, effiziente Muskelermüdung",
+                "execution.selection.individual": "Individuelle Passung",
+                "execution.selection.individual.desc": "Keine \"beste\" Übung - hängt von DEINER Anatomie ab",
+                "recovery.title": "Erholung & Regeneration",
+                "recovery.facts.title": "Wichtige Erholungsfakten",
+                "recovery.facts.weeks": "⏰ Vollständige Muskelerholung von Mikrotrauma kann WOCHEN dauern (auch wenn Muskelkater in 4 Tagen weg ist)",
+                "recovery.facts.mps": "📈 MPS-Erhöhung dauert bis zu 72 Stunden nach dem Training",
+                "recovery.facts.sore": "⚠️ Intensives Training bei Muskelkater kann Muskel durch Fett/Bindegewebe ersetzen!",
+                "recovery.overtraining.title": "⚠️ Übertrainingszeichen",
+                "recovery.overtraining.sign1": "Reduzierte Proteinsynthese",
+                "recovery.overtraining.sign2": "Leistungsplateau oder -abnahme",
+                "recovery.overtraining.sign3": "Chronische Müdigkeit & Erschöpfung",
+                "recovery.overtraining.sign4": "Erhöhte Infektanfälligkeit",
+                "recovery.overtraining.sign5": "Erhöhtes Verletzungsrisiko",
+                "recovery.deload.title": "✅ Erholungsstrategien",
+                "recovery.deload.sore.title": "Bei Muskelkater",
+                "recovery.deload.sore.desc": "Nur leichte, konzentrische Aktivität (z.B. lockeres Radfahren). Vermeide gleiche Intensität.",
+                "recovery.deload.maintain.title": "Erhaltungsphase",
+                "recovery.deload.maintain.desc": "Sogar 1/9 des ursprünglichen Volumens (1 Training/Woche, 1 Satz/Übung) kann Zuwächse 32+ Wochen ERHALTEN!",
+                "recovery.deload.reduced.title": "Reduziertes Volumen",
+                "recovery.deload.reduced.desc": "1/3 Volumen (1 Training/Woche, 3 Sätze/Übung) kann weiteres Typ-2-Faserwachstum antreiben.",
+                "nutrition.title": "Ernährung für Muskelwachstum",
+                "nutrition.calc.title": "🧮 Protein-Rechner",
+                "nutrition.calc.weight": "Dein Körpergewicht (kg)",
+                "nutrition.calc.age": "Altersgruppe",
+                "nutrition.calc.young": "Junger Erwachsener (18-50)",
+                "nutrition.calc.senior": "Senior (50+)",
+                "nutrition.calc.button": "Berechnen",
+                "nutrition.calc.daily": "Tägliches Protein",
+                "nutrition.calc.permeal": "Pro Mahlzeit",
+                "nutrition.calc.presleep": "Vor dem Schlaf",
+                "nutrition.protein.title": "Protein-Richtlinien",
+                "nutrition.protein.daily": "Tägliche Gesamtmenge",
+                "nutrition.protein.bm": "Körpermasse",
+                "nutrition.protein.meal": "Pro Mahlzeit (Jung)",
+                "nutrition.protein.mealsenior": "Pro Mahlzeit (Senior)",
+                "nutrition.protein.presleep": "Vor dem Schlaf",
+                "nutrition.protein.presleeptime": "(1-3h vor dem Schlafen)",
+                "nutrition.protein.spacing": "Mahlzeitenabstand",
+                "nutrition.protein.spacingval": "3-5 Stunden Abstand",
+                "nutrition.protein.leucine": "Leucin-Ziel",
+                "nutrition.protein.leucineval": "~2g pro Mahlzeit",
+                "nutrition.timing.title": "Nährstoff-Timing",
+                "nutrition.timing.pre": "Vor dem Training",
+                "nutrition.timing.pre.desc": "MPS wird während hochintensivem Training unterdrückt - Protein direkt davor weitgehend unwirksam",
+                "nutrition.timing.post": "Nach dem Training",
+                "nutrition.timing.post.desc": "Protein sofort nach dem Training für synergistischen MPS-Effekt konsumieren",
+                "nutrition.timing.carbs": "Kohlenhydrate",
+                "nutrition.timing.carbs.desc": "Nicht erforderlich für MPS wenn Protein ausreichend. Hauptrolle: Glykogen-Auffüllung (1g/kg/Stunde nach Training)",
+                "nutrition.quality.title": "📊 Proteinqualität zählt",
+                "nutrition.quality.desc": "Priorisiere hochwertige Quellen mit hohen DIAAS-Werten. Milchproteine schneiden generell besser ab als pflanzliche Proteine. Wähle natürliche Produkte ohne unnötige Zusatzstoffe. Bei pflanzlicher Ernährung können höhere Mengen nötig sein.",
+                "mistakes.title": "Häufige Fehler vermeiden",
+                "mistakes.training.title": "🏋️ Trainingsfehler",
+                "mistakes.training.m1": "Schwung statt kontrollierter Bewegung nutzen",
+                "mistakes.training.m2": "Glauben, \"Grundübungen\" seien universell am besten",
+                "mistakes.training.m3": "Erwarten, dass schnelles Training Muskeln schneller macht",
+                "mistakes.training.m4": "Dehnen zur Muskelkater-Prävention (nicht wirksam)",
+                "mistakes.training.m5": "Intensives Training bei Muskelkater",
+                "mistakes.training.m6": "Fokus auf Wiederholungen statt Zeit unter Spannung",
+                "mistakes.training.m7": "Blindes Kopieren von Elite-Athleten-Programmen",
+                "mistakes.nutrition.title": "🥗 Ernährungsfehler",
+                "mistakes.nutrition.m1": "Annehmen, Gewichtszunahme = Muskelzunahme",
+                "mistakes.nutrition.m2": "An lokale Fettverbrennung glauben",
+                "mistakes.nutrition.m3": "Proteinbedarf unterschätzen",
+                "mistakes.nutrition.m4": "Auf Mass Gainer verlassen (führen oft zu Fett)",
+                "mistakes.nutrition.m5": "Protein während hochintensivem Training",
+                "mistakes.nutrition.m6": "Denken, Kohlenhydrate seien essentiell für MPS",
+                "mistakes.recovery.title": "😴 Erholungsfehler",
+                "mistakes.recovery.m1": "Unzureichende Erholung zwischen Einheiten",
+                "mistakes.recovery.m2": "Denken, kein Muskelkater = vollständige Erholung",
+                "mistakes.recovery.m3": "Glykogen nach Training nicht auffüllen",
+                "mistakes.recovery.m4": "Glauben, \"mehr ist immer besser\"",
+                "mistakes.recovery.m5": "Übertrainingszeichen ignorieren",
+                "planner.title": "Trainingsplan-Ersteller",
+                "planner.settings": "Einstellungen",
+                "planner.type": "Trainingsart",
+                "planner.fullbody": "Ganzkörper",
+                "planner.upperlower": "Ober-/Unterkörper Split",
+                "planner.ppl": "Push/Pull/Beine",
+                "planner.days": "Tage pro Woche",
+                "planner.level": "Erfahrungsstufe",
+                "planner.beginner": "Anfänger",
+                "planner.intermediate": "Fortgeschritten",
+                "planner.advanced": "Profi",
+                "planner.generate": "Plan generieren",
+                "planner.yourplan": "Dein Trainingsplan",
+                "planner.clickgenerate": "Klicke \"Plan generieren\" um deinen personalisierten Trainingsplan zu erstellen",
+                "planner.reminders.title": "📌 Wichtige Erinnerungen für jedes Training",
+                "planner.reminders.r1": "90-120 Sek effektive TUT pro Übung",
+                "planner.reminders.r2": "Bis zum muskulären Versagen trainieren",
+                "planner.reminders.r3": "2 Sek Pause in gedehnter Position",
+                "planner.reminders.r4": "Langsame, kontrollierte Bewegung",
+                "planner.reminders.r5": "Voller Bewegungsumfang",
+                "planner.reminders.r6": "Progressive Überlastung über Zeit",
+                "planner.reminders.r7": "Protein sofort nach dem Training",
+                "planner.reminders.r8": "Erholungsbedürfnisse respektieren",
+                "footer.based": "Basierend auf \"MuskelRevolution\" von Prof. Dr. Marco Toigo",
+                "footer.disclaimer": "Dieser Leitfaden fasst wissenschaftliche Prinzipien aus dem Buch zusammen. Konsultiere immer einen Arzt bevor du ein Trainingsprogramm beginnst.",
+                "planner.day": "Tag",
+                "planner.rest": "Ruhetag",
+                "planner.exercises": "Übungen",
+                "planner.sets": "Sätze",
+                "planner.tut": "TUT: 90-120s"
+            },
+            fr: {
+                "hero.title": "Guide d'Entraînement Musculaire Scientifique",
+                "hero.subtitle": "Basé sur \"MuskelRevolution\" du Prof. Dr. Marco Toigo - Principes fondés sur des preuves pour une croissance musculaire optimale",
+                "nav.overview": "Aperçu",
+                "nav.science": "Science",
+                "nav.principles": "Principes",
+                "nav.planning": "Planification",
+                "nav.execution": "Exécution",
+                "nav.recovery": "Récupération",
+                "nav.nutrition": "Nutrition",
+                "nav.mistakes": "Erreurs",
+                "nav.planner": "Planificateur",
+                "overview.title": "Aperçu Rapide",
+                "overview.card1.title": "90-120 sec",
+                "overview.card1.desc": "Temps effectif sous tension par exercice pour une croissance musculaire optimale",
+                "overview.card2.title": "1,6-2,2 g/kg",
+                "overview.card2.desc": "Apport quotidien en protéines par kg de masse corporelle pour la construction musculaire",
+                "overview.card3.title": "Jusqu'à l'échec",
+                "overview.card3.desc": "Essentiel pour recruter toutes les unités motrices, surtout les fibres de Type 2",
+                "overview.card4.title": "Récupération Complète",
+                "overview.card4.desc": "Peut prendre des semaines - respectez les besoins de régénération de votre corps",
+                "science.title": "Comment les Muscles se Développent - La Science",
+                "science.npb.title": "Bilan Protéique Net (NBIL)",
+                "science.npb.formula": "Croissance Musculaire = Synthèse Protéique (MPS) > Dégradation Protéique (MPB)",
+                "science.npb.point1": "La masse musculaire augmente quand MPS dépasse MPB dans le temps",
+                "science.npb.point2": "Moteur principal: accélération de la traduction d'ARNm en protéine",
+                "science.npb.point3": "Deux mécanismes: efficacité ribosomale accrue OU capacité ribosomale accrue",
+                "science.hypertrophy.title": "Types d'Hypertrophie",
+                "science.hypertrophy.radial.title": "Hypertrophie Radiale",
+                "science.hypertrophy.radial.desc": "Épaisseur des fibres augmente (sarcomères en parallèle) → Plus de force maximale",
+                "science.hypertrophy.long.title": "Hypertrophie Longitudinale",
+                "science.hypertrophy.long.desc": "Longueur des fibres augmente (sarcomères en série) → Plus de vélocité & amplitude",
+                "science.motor.title": "Recrutement des Unités Motrices",
+                "science.motor.step1": "Type 1 (S-type) - Seuil bas, recrutées en premier",
+                "science.motor.step2": "Type 2A (FR-type) - Seuil moyen",
+                "science.motor.step3": "Type 2X (FF-type) - Seuil élevé, recrutées en dernier",
+                "science.motor.key": "CLÉ: S'entraîner jusqu'à l'échec pour recruter TOUTES les unités motrices!",
+                "science.memory.title": "Mémoire Musculaire",
+                "science.memory.desc": "Les muscles conservent les noyaux ajoutés pendant des mois même pendant l'atrophie. Cela permet de regagner plus rapidement la masse musculaire lors du réentraînement.",
+                "science.memory.benefit": "L'entraînement précédent crée une base permanente pour les gains futurs!",
+                "principles.title": "Principes Fondamentaux d'Entraînement",
+                "principles.table.principle": "Principe",
+                "principles.table.recommendation": "Recommandation",
+                "principles.table.why": "Pourquoi c'est Important",
+                "principles.tut.name": "Temps Sous Tension",
+                "principles.tut.rec": "TUT effectif par exercice",
+                "principles.tut.why": "Durée optimale pour stimuler MPS pour l'hypertrophie radiale",
+                "principles.failure.name": "Jusqu'à l'Échec",
+                "principles.failure.rec": "Atteindre l'échec musculaire volontaire à chaque série",
+                "principles.failure.why": "Assure le recrutement complet des unités motrices (surtout Type 2X)",
+                "principles.load.name": "Sélection de Charge",
+                "principles.load.rec": "30-90% 1RM - les deux fonctionnent SI jusqu'à l'échec",
+                "principles.load.why": "Charges élevées recrutent immédiatement; charges modérées par fatigue",
+                "principles.rom.name": "Amplitude de Mouvement",
+                "principles.rom.rec": "Amplitude complète + 2 sec pause en position étirée",
+                "principles.rom.why": "Déclenche l'hypertrophie longitudinale; min. 12 sec total étiré",
+                "principles.tempo.name": "Tempo de Mouvement",
+                "principles.tempo.rec": "Lent et contrôlé (surtout excentrique)",
+                "principles.tempo.why": "Maximise la force musculaire interne; éviter l'élan",
+                "principles.progressive.name": "Surcharge Progressive",
+                "principles.progressive.rec": "Augmenter systématiquement la résistance dans le temps",
+                "principles.progressive.why": "Le défi continu entraîne une adaptation continue",
+                "principles.variety.name": "Variété d'Exercices",
+                "principles.variety.rec": "Plusieurs exercices par muscle pour différentes fonctions",
+                "principles.variety.why": "Stimule tous les compartiments neuromusculaires",
+                "principles.test.title": "✅ Le Test de Chute de Force de 50%",
+                "principles.test.desc": "Après 90-120 secondes de TUT effectif, vous ne devriez PAS pouvoir faire 2-3 reps avec 50% de votre poids de départ. Exemple: Démarrer à 100kg → Après série correcte, impossible de faire 2-3 reps à 50kg.",
+                "planning.title": "Planification Hebdomadaire",
+                "planning.frequency.title": "Fréquence d'Entraînement",
+                "planning.frequency.point1": "Entraîner chaque groupe musculaire assez souvent pour accumuler un NBIL positif",
+                "planning.frequency.point2": "L'élévation de MPS dure jusqu'à 72 heures après l'entraînement",
+                "planning.frequency.point3": "Les seniors peuvent avoir besoin de plus de volume/fréquence",
+                "planning.frequency.point4": "1 séance/semaine avec 3 séries peut même mener à une croissance continue",
+                "planning.split.title": "Split vs. Corps Entier",
+                "planning.split.key": "La forme organisationnelle est SECONDAIRE - un stimulus adéquat est ce qui compte!",
+                "planning.split.full": "Corps Entier",
+                "planning.split.full.desc": "Moins de séances/semaine, plus longues chacune",
+                "planning.split.splitr": "Routine Split",
+                "planning.split.splitr.desc": "Plus de séances/semaine, plus de variété d'exercices par muscle",
+                "planning.concurrent.title": "⚠️ Combiner Force & Cardio (Effet d'Interférence)",
+                "planning.concurrent.same.title": "Même Jour - Séances Différentes",
+                "planning.concurrent.same.point1": "• Séparer d'au moins 3 heures pour mêmes groupes musculaires",
+                "planning.concurrent.same.point2": "• HIIT le matin → Force le soir",
+                "planning.concurrent.session.title": "Même Séance",
+                "planning.concurrent.session.point1": "• Cardio basse intensité: AVANT la force",
+                "planning.concurrent.session.point2": "• HIIT + Split: DIFFÉRENTS groupes musculaires; force d'abord",
+                "execution.title": "Exécution des Exercices",
+                "execution.contractions.title": "Trois Types de Contraction",
+                "execution.contractions.mio": "Miométrique (Concentrique)",
+                "execution.contractions.mio.desc": "Le muscle se raccourcit en produisant de la force",
+                "execution.contractions.plio": "Pliométrique (Excentrique)",
+                "execution.contractions.plio.desc": "Le muscle s'allonge en produisant de la force - Potentiel de force MAXIMAL!",
+                "execution.contractions.iso": "Isométrique",
+                "execution.contractions.iso.desc": "Le muscle produit de la force sans changement de longueur",
+                "execution.speed.title": "Vitesse de Mouvement",
+                "execution.speed.con": "Concentrique (lever)",
+                "execution.speed.con.desc": "Lent - maximiser la force interne",
+                "execution.speed.ecc": "Excentrique (abaisser)",
+                "execution.speed.ecc.desc": "Lent & contrôlé (ex: 10 sec négatif)",
+                "execution.speed.pause": "Position Étirée",
+                "execution.speed.pause.desc": "Maintien isométrique de 2 secondes",
+                "execution.rom.title": "Amplitude de Mouvement",
+                "execution.rom.full": "✓ Amplitude complète à travers tout le mouvement",
+                "execution.rom.stretch": "✓ S'entraîner à des longueurs musculaires \"inhabituellement longues\"",
+                "execution.rom.time": "✓ Minimum 12 sec total en position étirée",
+                "execution.rom.avoid": "✗ Éviter l'élan/balancement",
+                "execution.selection.title": "Critères de Sélection d'Exercices",
+                "execution.selection.feel": "Sentir le Muscle",
+                "execution.selection.feel.desc": "Choisir les exercices où vous sentez le plus le muscle cible",
+                "execution.selection.function": "Toutes les Fonctions",
+                "execution.selection.function.desc": "Entraîner les muscles dans toutes leurs tâches de mouvement",
+                "execution.selection.safety": "Sécurité d'Abord",
+                "execution.selection.safety.desc": "Prioriser la fatigue musculaire sûre et efficace",
+                "execution.selection.individual": "Adaptation Individuelle",
+                "execution.selection.individual.desc": "Pas de \"meilleur\" exercice - dépend de VOTRE anatomie",
+                "recovery.title": "Récupération & Régénération",
+                "recovery.facts.title": "Faits Clés sur la Récupération",
+                "recovery.facts.weeks": "⏰ La récupération musculaire complète des microtraumatismes peut prendre des SEMAINES (même si les courbatures disparaissent en 4 jours)",
+                "recovery.facts.mps": "📈 L'élévation de MPS dure jusqu'à 72 heures après l'entraînement",
+                "recovery.facts.sore": "⚠️ Entraîner intensément des muscles courbaturés peut remplacer le muscle par du tissu adipeux/conjonctif!",
+                "recovery.overtraining.title": "⚠️ Signes de Surentraînement",
+                "recovery.overtraining.sign1": "Synthèse protéique réduite",
+                "recovery.overtraining.sign2": "Plateau ou baisse de performance",
+                "recovery.overtraining.sign3": "Fatigue chronique & épuisement",
+                "recovery.overtraining.sign4": "Susceptibilité accrue aux infections",
+                "recovery.overtraining.sign5": "Risque accru de blessure",
+                "recovery.deload.title": "✅ Stratégies de Récupération",
+                "recovery.deload.sore.title": "Quand Courbaturé",
+                "recovery.deload.sore.desc": "Uniquement activité légère, concentrique (ex: vélo facile). Éviter la même intensité.",
+                "recovery.deload.maintain.title": "Phase de Maintien",
+                "recovery.deload.maintain.desc": "Même 1/9 du volume original (1 séance/semaine, 1 série/exercice) peut MAINTENIR les gains 32+ semaines!",
+                "recovery.deload.reduced.title": "Croissance à Volume Réduit",
+                "recovery.deload.reduced.desc": "1/3 du volume (1 séance/semaine, 3 séries/exercice) peut encore stimuler la croissance des fibres Type 2.",
+                "nutrition.title": "Nutrition pour la Croissance Musculaire",
+                "nutrition.calc.title": "🧮 Calculateur de Protéines",
+                "nutrition.calc.weight": "Votre Poids Corporel (kg)",
+                "nutrition.calc.age": "Groupe d'Âge",
+                "nutrition.calc.young": "Jeune Adulte (18-50)",
+                "nutrition.calc.senior": "Senior (50+)",
+                "nutrition.calc.button": "Calculer",
+                "nutrition.calc.daily": "Protéines Quotidiennes",
+                "nutrition.calc.permeal": "Par Repas",
+                "nutrition.calc.presleep": "Avant Sommeil",
+                "nutrition.protein.title": "Directives Protéiques",
+                "nutrition.protein.daily": "Total Quotidien",
+                "nutrition.protein.bm": "masse corporelle",
+                "nutrition.protein.meal": "Par Repas (Jeune)",
+                "nutrition.protein.mealsenior": "Par Repas (Senior)",
+                "nutrition.protein.presleep": "Avant Sommeil",
+                "nutrition.protein.presleeptime": "(1-3h avant le coucher)",
+                "nutrition.protein.spacing": "Espacement des Repas",
+                "nutrition.protein.spacingval": "3-5 heures d'intervalle",
+                "nutrition.protein.leucine": "Objectif Leucine",
+                "nutrition.protein.leucineval": "~2g par repas",
+                "nutrition.timing.title": "Timing Nutritionnel",
+                "nutrition.timing.pre": "Pré-Entraînement",
+                "nutrition.timing.pre.desc": "MPS est supprimé pendant l'entraînement intense - protéines juste avant largement inefficaces",
+                "nutrition.timing.post": "Post-Entraînement",
+                "nutrition.timing.post.desc": "Consommer des protéines immédiatement après pour effet MPS synergique",
+                "nutrition.timing.carbs": "Glucides",
+                "nutrition.timing.carbs.desc": "Non requis pour MPS si protéines suffisantes. Rôle principal: reconstitution du glycogène (1g/kg/heure après entraînement)",
+                "nutrition.quality.title": "📊 La Qualité des Protéines Compte",
+                "nutrition.quality.desc": "Prioriser les sources de haute qualité avec des scores DIAAS élevés. Les protéines laitières sont généralement meilleures que végétales. Choisir des produits naturels sans additifs inutiles. Pour les régimes végétaliens, des quantités plus élevées peuvent être nécessaires.",
+                "mistakes.title": "Erreurs Courantes à Éviter",
+                "mistakes.training.title": "🏋️ Erreurs d'Entraînement",
+                "mistakes.training.m1": "Utiliser l'élan au lieu d'un mouvement contrôlé",
+                "mistakes.training.m2": "Croire que les \"exercices de base\" sont universellement les meilleurs",
+                "mistakes.training.m3": "S'attendre à ce que l'entraînement rapide rende les muscles plus rapides",
+                "mistakes.training.m4": "S'étirer pour prévenir les courbatures (pas efficace)",
+                "mistakes.training.m5": "S'entraîner intensément avec des courbatures",
+                "mistakes.training.m6": "Se concentrer sur les reps au lieu du temps sous tension",
+                "mistakes.training.m7": "Copier aveuglément les programmes d'athlètes d'élite",
+                "mistakes.nutrition.title": "🥗 Erreurs Nutritionnelles",
+                "mistakes.nutrition.m1": "Supposer que prise de poids = gain musculaire",
+                "mistakes.nutrition.m2": "Croire à la réduction localisée (brûlure de graisse locale)",
+                "mistakes.nutrition.m3": "Sous-estimer les besoins en protéines",
+                "mistakes.nutrition.m4": "Se fier aux gainers de masse (mènent souvent au gras)",
+                "mistakes.nutrition.m5": "Protéines pendant l'entraînement intense",
+                "mistakes.nutrition.m6": "Penser que les glucides sont essentiels pour MPS",
+                "mistakes.recovery.title": "😴 Erreurs de Récupération",
+                "mistakes.recovery.m1": "Récupération insuffisante entre les séances",
+                "mistakes.recovery.m2": "Penser que pas de courbatures = récupération complète",
+                "mistakes.recovery.m3": "Ne pas reconstituer le glycogène après l'entraînement",
+                "mistakes.recovery.m4": "Croire que \"plus c'est toujours mieux\"",
+                "mistakes.recovery.m5": "Ignorer les signes de surentraînement",
+                "planner.title": "Créateur de Plan d'Entraînement",
+                "planner.settings": "Paramètres",
+                "planner.type": "Type d'Entraînement",
+                "planner.fullbody": "Corps Entier",
+                "planner.upperlower": "Split Haut/Bas",
+                "planner.ppl": "Push/Pull/Jambes",
+                "planner.days": "Jours par Semaine",
+                "planner.level": "Niveau d'Expérience",
+                "planner.beginner": "Débutant",
+                "planner.intermediate": "Intermédiaire",
+                "planner.advanced": "Avancé",
+                "planner.generate": "Générer le Plan",
+                "planner.yourplan": "Votre Plan d'Entraînement",
+                "planner.clickgenerate": "Cliquez \"Générer le Plan\" pour créer votre plan d'entraînement personnalisé",
+                "planner.reminders.title": "📌 Rappels Clés pour Chaque Entraînement",
+                "planner.reminders.r1": "90-120 sec TUT effectif par exercice",
+                "planner.reminders.r2": "S'entraîner jusqu'à l'échec volontaire",
+                "planner.reminders.r3": "2 sec de pause en position étirée",
+                "planner.reminders.r4": "Mouvement lent et contrôlé",
+                "planner.reminders.r5": "Amplitude de mouvement complète",
+                "planner.reminders.r6": "Surcharge progressive dans le temps",
+                "planner.reminders.r7": "Protéines immédiatement après l'entraînement",
+                "planner.reminders.r8": "Respecter les besoins de récupération",
+                "footer.based": "Basé sur \"MuskelRevolution\" du Prof. Dr. Marco Toigo",
+                "footer.disclaimer": "Ce guide résume les principes scientifiques du livre. Consultez toujours un professionnel de santé avant de commencer tout programme d'entraînement.",
+                "planner.day": "Jour",
+                "planner.rest": "Jour de Repos",
+                "planner.exercises": "exercices",
+                "planner.sets": "séries",
+                "planner.tut": "TUT: 90-120s"
+            },
+            it: {
+                "hero.title": "Guida all'Allenamento Muscolare Basata sulla Scienza",
+                "hero.subtitle": "Basata su \"MuskelRevolution\" del Prof. Dr. Marco Toigo - Principi basati su evidenze per una crescita muscolare ottimale",
+                "nav.overview": "Panoramica",
+                "nav.science": "Scienza",
+                "nav.principles": "Principi",
+                "nav.planning": "Pianificazione",
+                "nav.execution": "Esecuzione",
+                "nav.recovery": "Recupero",
+                "nav.nutrition": "Nutrizione",
+                "nav.mistakes": "Errori",
+                "nav.planner": "Pianificatore",
+                "overview.title": "Panoramica Rapida",
+                "overview.card1.title": "90-120 sec",
+                "overview.card1.desc": "Tempo effettivo sotto tensione per esercizio per una crescita muscolare ottimale",
+                "overview.card2.title": "1,6-2,2 g/kg",
+                "overview.card2.desc": "Apporto proteico giornaliero per kg di massa corporea per la costruzione muscolare",
+                "overview.card3.title": "Fino al Cedimento",
+                "overview.card3.desc": "Essenziale per reclutare tutte le unità motorie, specialmente le fibre di Tipo 2",
+                "overview.card4.title": "Recupero Completo",
+                "overview.card4.desc": "Può richiedere settimane - rispetta i bisogni di rigenerazione del tuo corpo",
+                "science.title": "Come Crescono i Muscoli - La Scienza",
+                "science.npb.title": "Bilancio Proteico Netto (NBIL)",
+                "science.npb.formula": "Crescita Muscolare = Sintesi Proteica (MPS) > Degradazione Proteica (MPB)",
+                "science.npb.point1": "La massa muscolare aumenta quando MPS supera MPB nel tempo",
+                "science.npb.point2": "Driver principale: accelerazione della traduzione mRNA in proteina",
+                "science.npb.point3": "Due meccanismi: aumentata efficienza ribosomiale O aumentata capacità ribosomiale",
+                "science.hypertrophy.title": "Tipi di Ipertrofia",
+                "science.hypertrophy.radial.title": "Ipertrofia Radiale",
+                "science.hypertrophy.radial.desc": "Lo spessore delle fibre aumenta (sarcomeri in parallelo) → Più forza massimale",
+                "science.hypertrophy.long.title": "Ipertrofia Longitudinale",
+                "science.hypertrophy.long.desc": "La lunghezza delle fibre aumenta (sarcomeri in serie) → Più velocità & ROM",
+                "science.motor.title": "Reclutamento Unità Motorie",
+                "science.motor.step1": "Tipo 1 (S-type) - Soglia bassa, reclutate per prime",
+                "science.motor.step2": "Tipo 2A (FR-type) - Soglia media",
+                "science.motor.step3": "Tipo 2X (FF-type) - Soglia alta, reclutate per ultime",
+                "science.motor.key": "CHIAVE: Allenati fino al cedimento per reclutare TUTTE le unità motorie!",
+                "science.memory.title": "Memoria Muscolare",
+                "science.memory.desc": "I muscoli mantengono i nuclei aggiunti per mesi anche durante l'atrofia. Questo permette un recupero più rapido della massa muscolare durante il riallenamento.",
+                "science.memory.benefit": "L'allenamento precedente crea una base permanente per guadagni futuri!",
+                "principles.title": "Principi Fondamentali di Allenamento",
+                "principles.table.principle": "Principio",
+                "principles.table.recommendation": "Raccomandazione",
+                "principles.table.why": "Perché È Importante",
+                "principles.tut.name": "Tempo Sotto Tensione",
+                "principles.tut.rec": "TUT effettivo per esercizio",
+                "principles.tut.why": "Durata ottimale per stimolare MPS per l'ipertrofia radiale",
+                "principles.failure.name": "Fino al Cedimento",
+                "principles.failure.rec": "Raggiungere il cedimento muscolare volontario in ogni serie",
+                "principles.failure.why": "Assicura il reclutamento completo delle unità motorie (specialmente Tipo 2X)",
+                "principles.load.name": "Selezione del Carico",
+                "principles.load.rec": "30-90% 1RM - entrambi funzionano SE fino al cedimento",
+                "principles.load.why": "Carichi alti reclutano tutte le unità immediatamente; carichi moderati attraverso la fatica",
+                "principles.rom.name": "Ampiezza di Movimento",
+                "principles.rom.rec": "ROM completo + 2 sec pausa in posizione allungata",
+                "principles.rom.why": "Innesca l'ipertrofia longitudinale; min. 12 sec totali in allungamento",
+                "principles.tempo.name": "Tempo di Movimento",
+                "principles.tempo.rec": "Lento e controllato (specialmente eccentrico)",
+                "principles.tempo.why": "Massimizza la forza muscolare interna; evita lo slancio",
+                "principles.progressive.name": "Sovraccarico Progressivo",
+                "principles.progressive.rec": "Aumentare sistematicamente la resistenza nel tempo",
+                "principles.progressive.why": "La sfida continua guida l'adattamento continuo",
+                "principles.variety.name": "Varietà di Esercizi",
+                "principles.variety.rec": "Più esercizi per muscolo per diverse funzioni",
+                "principles.variety.why": "Stimola tutti i compartimenti neuromuscolari",
+                "principles.test.title": "✅ Il Test di Calo di Forza del 50%",
+                "principles.test.desc": "Dopo 90-120 secondi di TUT effettivo, NON dovresti essere in grado di eseguire 2-3 reps con il 50% del peso iniziale. Esempio: Inizia con 100kg → Dopo serie corretta, impossibile fare 2-3 reps con 50kg.",
+                "planning.title": "Pianificazione Settimanale dell'Allenamento",
+                "planning.frequency.title": "Frequenza di Allenamento",
+                "planning.frequency.point1": "Allena ogni gruppo muscolare abbastanza spesso per accumulare NBIL positivo",
+                "planning.frequency.point2": "L'elevazione di MPS dura fino a 72 ore post-allenamento",
+                "planning.frequency.point3": "Gli anziani potrebbero aver bisogno di più volume/frequenza per mantenere l'ipertrofia",
+                "planning.frequency.point4": "1 sessione/settimana con 3 serie può anche portare a crescita continua",
+                "planning.split.title": "Split vs. Corpo Intero",
+                "planning.split.key": "La forma organizzativa è SECONDARIA - lo stimolo adeguato è ciò che conta!",
+                "planning.split.full": "Corpo Intero",
+                "planning.split.full.desc": "Meno sessioni/settimana, più lunghe ciascuna",
+                "planning.split.splitr": "Routine Split",
+                "planning.split.splitr.desc": "Più sessioni/settimana, più varietà di esercizi per muscolo",
+                "planning.concurrent.title": "⚠️ Combinare Forza & Cardio (Effetto di Interferenza)",
+                "planning.concurrent.same.title": "Stesso Giorno - Sessioni Diverse",
+                "planning.concurrent.same.point1": "• Separare di almeno 3 ore per stessi gruppi muscolari",
+                "planning.concurrent.same.point2": "• HIIT al mattino → Forza alla sera",
+                "planning.concurrent.session.title": "Stessa Sessione",
+                "planning.concurrent.session.point1": "• Cardio a bassa intensità: PRIMA della forza",
+                "planning.concurrent.session.point2": "• HIIT + Split: DIVERSI gruppi muscolari; forza prima",
+                "execution.title": "Esecuzione degli Esercizi",
+                "execution.contractions.title": "Tre Tipi di Contrazione",
+                "execution.contractions.mio": "Miometrica (Concentrica)",
+                "execution.contractions.mio.desc": "Il muscolo si accorcia producendo forza",
+                "execution.contractions.plio": "Pliometrica (Eccentrica)",
+                "execution.contractions.plio.desc": "Il muscolo si allunga producendo forza - Potenziale di forza MASSIMO!",
+                "execution.contractions.iso": "Isometrica",
+                "execution.contractions.iso.desc": "Il muscolo produce forza senza cambiamento di lunghezza",
+                "execution.speed.title": "Velocità di Movimento",
+                "execution.speed.con": "Concentrica (sollevamento)",
+                "execution.speed.con.desc": "Lento - massimizza la forza interna",
+                "execution.speed.ecc": "Eccentrica (abbassamento)",
+                "execution.speed.ecc.desc": "Lento & controllato (es: 10 sec negativo)",
+                "execution.speed.pause": "Posizione Allungata",
+                "execution.speed.pause.desc": "Mantenimento isometrico di 2 secondi",
+                "execution.rom.title": "Ampiezza di Movimento",
+                "execution.rom.full": "✓ ROM completo attraverso tutto il movimento",
+                "execution.rom.stretch": "✓ Allenarsi a lunghezze muscolari \"insolitamente lunghe\"",
+                "execution.rom.time": "✓ Minimo 12 sec totali in posizione allungata",
+                "execution.rom.avoid": "✗ Evitare slancio/oscillazione",
+                "execution.selection.title": "Criteri di Selezione degli Esercizi",
+                "execution.selection.feel": "Sentire il Muscolo",
+                "execution.selection.feel.desc": "Scegli esercizi dove senti di più il muscolo target",
+                "execution.selection.function": "Tutte le Funzioni",
+                "execution.selection.function.desc": "Allena i muscoli in tutti i loro compiti di movimento",
+                "execution.selection.safety": "Sicurezza Prima",
+                "execution.selection.safety.desc": "Dai priorità all'affaticamento muscolare sicuro ed efficiente",
+                "execution.selection.individual": "Adattamento Individuale",
+                "execution.selection.individual.desc": "Nessun esercizio \"migliore\" - dipende dalla TUA anatomia",
+                "recovery.title": "Recupero & Rigenerazione",
+                "recovery.facts.title": "Fatti Chiave sul Recupero",
+                "recovery.facts.weeks": "⏰ Il recupero muscolare completo dal microtrauma può richiedere SETTIMANE (anche se i DOMS spariscono in 4 giorni)",
+                "recovery.facts.mps": "📈 L'elevazione di MPS dura fino a 72 ore post-allenamento",
+                "recovery.facts.sore": "⚠️ Allenare intensamente muscoli indolenziti può sostituire il muscolo con tessuto adiposo/connettivo!",
+                "recovery.overtraining.title": "⚠️ Segni di Sovrallenamento",
+                "recovery.overtraining.sign1": "Ridotta sintesi proteica",
+                "recovery.overtraining.sign2": "Plateau o calo delle prestazioni",
+                "recovery.overtraining.sign3": "Fatica cronica & esaurimento",
+                "recovery.overtraining.sign4": "Aumentata suscettibilità alle infezioni",
+                "recovery.overtraining.sign5": "Aumentato rischio di infortuni",
+                "recovery.deload.title": "✅ Strategie di Recupero",
+                "recovery.deload.sore.title": "Quando Indolenzito",
+                "recovery.deload.sore.desc": "Solo attività leggera, concentrica (es: bici facile). Evita la stessa intensità che ha causato l'indolenzimento.",
+                "recovery.deload.maintain.title": "Fase di Mantenimento",
+                "recovery.deload.maintain.desc": "Anche 1/9 del volume originale (1 sessione/settimana, 1 serie/esercizio) può MANTENERE i guadagni per 32+ settimane!",
+                "recovery.deload.reduced.title": "Crescita a Volume Ridotto",
+                "recovery.deload.reduced.desc": "1/3 del volume (1 sessione/settimana, 3 serie/esercizio) può ancora guidare la crescita delle fibre Tipo 2.",
+                "nutrition.title": "Nutrizione per la Crescita Muscolare",
+                "nutrition.calc.title": "🧮 Calcolatore Proteine",
+                "nutrition.calc.weight": "Il Tuo Peso Corporeo (kg)",
+                "nutrition.calc.age": "Fascia d'Età",
+                "nutrition.calc.young": "Giovane Adulto (18-50)",
+                "nutrition.calc.senior": "Senior (50+)",
+                "nutrition.calc.button": "Calcola",
+                "nutrition.calc.daily": "Proteine Giornaliere",
+                "nutrition.calc.permeal": "Per Pasto",
+                "nutrition.calc.presleep": "Prima di Dormire",
+                "nutrition.protein.title": "Linee Guida Proteine",
+                "nutrition.protein.daily": "Totale Giornaliero",
+                "nutrition.protein.bm": "massa corporea",
+                "nutrition.protein.meal": "Per Pasto (Giovane)",
+                "nutrition.protein.mealsenior": "Per Pasto (Senior)",
+                "nutrition.protein.presleep": "Prima di Dormire",
+                "nutrition.protein.presleeptime": "(1-3h prima di coricarsi)",
+                "nutrition.protein.spacing": "Distanza tra Pasti",
+                "nutrition.protein.spacingval": "3-5 ore di intervallo",
+                "nutrition.protein.leucine": "Obiettivo Leucina",
+                "nutrition.protein.leucineval": "~2g per pasto",
+                "nutrition.timing.title": "Timing Nutrizionale",
+                "nutrition.timing.pre": "Pre-Allenamento",
+                "nutrition.timing.pre.desc": "MPS è soppressa durante allenamento intenso - proteine subito prima largamente inefficaci",
+                "nutrition.timing.post": "Post-Allenamento",
+                "nutrition.timing.post.desc": "Consumare proteine immediatamente dopo l'allenamento per effetto MPS sinergico",
+                "nutrition.timing.carbs": "Carboidrati",
+                "nutrition.timing.carbs.desc": "Non richiesti per MPS se proteine sufficienti. Ruolo principale: ripristino glicogeno (1g/kg/ora post-allenamento)",
+                "nutrition.quality.title": "📊 La Qualità delle Proteine Conta",
+                "nutrition.quality.desc": "Dai priorità a fonti di alta qualità con punteggi DIAAS elevati. Le proteine del latte generalmente hanno punteggi migliori delle proteine vegetali. Scegli prodotti naturali senza additivi inutili. Per diete vegetali, potrebbero servire quantità maggiori.",
+                "mistakes.title": "Errori Comuni da Evitare",
+                "mistakes.training.title": "🏋️ Errori di Allenamento",
+                "mistakes.training.m1": "Usare lo slancio invece di movimento controllato",
+                "mistakes.training.m2": "Credere che gli \"esercizi base\" siano universalmente i migliori",
+                "mistakes.training.m3": "Aspettarsi che l'allenamento veloce renda i muscoli più veloci",
+                "mistakes.training.m4": "Stretching per prevenire i DOMS (non efficace)",
+                "mistakes.training.m5": "Allenarsi intensamente con DOMS",
+                "mistakes.training.m6": "Concentrarsi sulle ripetizioni invece del tempo sotto tensione",
+                "mistakes.training.m7": "Copiare ciecamente i programmi degli atleti d'élite",
+                "mistakes.nutrition.title": "🥗 Errori Nutrizionali",
+                "mistakes.nutrition.m1": "Assumere che aumento di peso = guadagno muscolare",
+                "mistakes.nutrition.m2": "Credere nella riduzione localizzata (bruciare grasso locale)",
+                "mistakes.nutrition.m3": "Sottovalutare il fabbisogno proteico",
+                "mistakes.nutrition.m4": "Affidarsi ai mass gainer (spesso portano a grasso)",
+                "mistakes.nutrition.m5": "Proteine durante allenamento intenso",
+                "mistakes.nutrition.m6": "Pensare che i carboidrati siano essenziali per MPS",
+                "mistakes.recovery.title": "😴 Errori di Recupero",
+                "mistakes.recovery.m1": "Recupero insufficiente tra le sessioni",
+                "mistakes.recovery.m2": "Pensare che niente DOMS = recupero completo",
+                "mistakes.recovery.m3": "Non ripristinare il glicogeno dopo l'allenamento",
+                "mistakes.recovery.m4": "Credere che \"di più è sempre meglio\"",
+                "mistakes.recovery.m5": "Ignorare i segni di sovrallenamento",
+                "planner.title": "Creatore di Piani di Allenamento",
+                "planner.settings": "Impostazioni",
+                "planner.type": "Tipo di Allenamento",
+                "planner.fullbody": "Corpo Intero",
+                "planner.upperlower": "Split Alto/Basso",
+                "planner.ppl": "Push/Pull/Gambe",
+                "planner.days": "Giorni a Settimana",
+                "planner.level": "Livello di Esperienza",
+                "planner.beginner": "Principiante",
+                "planner.intermediate": "Intermedio",
+                "planner.advanced": "Avanzato",
+                "planner.generate": "Genera Piano",
+                "planner.yourplan": "Il Tuo Piano di Allenamento",
+                "planner.clickgenerate": "Clicca \"Genera Piano\" per creare il tuo piano di allenamento personalizzato",
+                "planner.reminders.title": "📌 Promemoria Chiave per Ogni Allenamento",
+                "planner.reminders.r1": "90-120 sec TUT effettivo per esercizio",
+                "planner.reminders.r2": "Allenarsi fino al cedimento volontario",
+                "planner.reminders.r3": "2 sec di pausa in posizione allungata",
+                "planner.reminders.r4": "Movimento lento e controllato",
+                "planner.reminders.r5": "Ampiezza di movimento completa",
+                "planner.reminders.r6": "Sovraccarico progressivo nel tempo",
+                "planner.reminders.r7": "Proteine immediatamente post-allenamento",
+                "planner.reminders.r8": "Rispetta i bisogni di recupero",
+                "footer.based": "Basato su \"MuskelRevolution\" del Prof. Dr. Marco Toigo",
+                "footer.disclaimer": "Questa guida riassume i principi scientifici del libro. Consulta sempre un professionista sanitario prima di iniziare qualsiasi programma di allenamento.",
+                "planner.day": "Giorno",
+                "planner.rest": "Giorno di Riposo",
+                "planner.exercises": "esercizi",
+                "planner.sets": "serie",
+                "planner.tut": "TUT: 90-120s"
+            },
+            es: {
+                "hero.title": "Guía de Entrenamiento Muscular Basada en la Ciencia",
+                "hero.subtitle": "Basada en \"MuskelRevolution\" del Prof. Dr. Marco Toigo - Principios basados en evidencia para un crecimiento muscular óptimo",
+                "nav.overview": "Resumen",
+                "nav.science": "Ciencia",
+                "nav.principles": "Principios",
+                "nav.planning": "Planificación",
+                "nav.execution": "Ejecución",
+                "nav.recovery": "Recuperación",
+                "nav.nutrition": "Nutrición",
+                "nav.mistakes": "Errores",
+                "nav.planner": "Planificador",
+                "overview.title": "Resumen Rápido",
+                "overview.card1.title": "90-120 seg",
+                "overview.card1.desc": "Tiempo efectivo bajo tensión por ejercicio para un crecimiento muscular óptimo",
+                "overview.card2.title": "1,6-2,2 g/kg",
+                "overview.card2.desc": "Ingesta diaria de proteínas por kg de masa corporal para construir músculo",
+                "overview.card3.title": "Hasta el Fallo",
+                "overview.card3.desc": "Esencial para reclutar todas las unidades motoras, especialmente fibras Tipo 2",
+                "overview.card4.title": "Recuperación Completa",
+                "overview.card4.desc": "Puede tomar semanas - respeta las necesidades de regeneración de tu cuerpo",
+                "science.title": "Cómo Crecen los Músculos - La Ciencia",
+                "science.npb.title": "Balance Proteico Neto (NBIL)",
+                "science.npb.formula": "Crecimiento Muscular = Síntesis Proteica (MPS) > Degradación Proteica (MPB)",
+                "science.npb.point1": "La masa muscular aumenta cuando MPS supera a MPB con el tiempo",
+                "science.npb.point2": "Motor principal: aceleración de la traducción de mRNA en proteína",
+                "science.npb.point3": "Dos mecanismos: mayor eficiencia ribosomal O mayor capacidad ribosomal",
+                "science.hypertrophy.title": "Tipos de Hipertrofia",
+                "science.hypertrophy.radial.title": "Hipertrofia Radial",
+                "science.hypertrophy.radial.desc": "El grosor de las fibras aumenta (sarcómeros en paralelo) → Más fuerza máxima",
+                "science.hypertrophy.long.title": "Hipertrofia Longitudinal",
+                "science.hypertrophy.long.desc": "La longitud de las fibras aumenta (sarcómeros en serie) → Más velocidad & ROM",
+                "science.motor.title": "Reclutamiento de Unidades Motoras",
+                "science.motor.step1": "Tipo 1 (S-type) - Umbral bajo, reclutadas primero",
+                "science.motor.step2": "Tipo 2A (FR-type) - Umbral medio",
+                "science.motor.step3": "Tipo 2X (FF-type) - Umbral alto, reclutadas último",
+                "science.motor.key": "CLAVE: ¡Entrena hasta el fallo para reclutar TODAS las unidades motoras!",
+                "science.memory.title": "Memoria Muscular",
+                "science.memory.desc": "Los músculos retienen los núcleos añadidos durante meses incluso durante la atrofia. Esto permite recuperar más rápido la masa muscular al reentrenar.",
+                "science.memory.benefit": "¡El entrenamiento previo crea una base permanente para ganancias futuras!",
+                "principles.title": "Principios Fundamentales de Entrenamiento",
+                "principles.table.principle": "Principio",
+                "principles.table.recommendation": "Recomendación",
+                "principles.table.why": "Por Qué Importa",
+                "principles.tut.name": "Tiempo Bajo Tensión",
+                "principles.tut.rec": "TUT efectivo por ejercicio",
+                "principles.tut.why": "Duración óptima para estimular MPS para hipertrofia radial",
+                "principles.failure.name": "Hasta el Fallo",
+                "principles.failure.rec": "Alcanzar el fallo muscular voluntario en cada serie",
+                "principles.failure.why": "Asegura el reclutamiento completo de unidades motoras (especialmente Tipo 2X)",
+                "principles.load.name": "Selección de Carga",
+                "principles.load.rec": "30-90% 1RM - ambos funcionan SI llegas al fallo",
+                "principles.load.why": "Cargas altas reclutan todas las unidades inmediatamente; cargas moderadas mediante fatiga",
+                "principles.rom.name": "Rango de Movimiento",
+                "principles.rom.rec": "ROM completo + 2 seg pausa en posición estirada",
+                "principles.rom.why": "Desencadena hipertrofia longitudinal; mín. 12 seg total estirado",
+                "principles.tempo.name": "Tempo de Movimiento",
+                "principles.tempo.rec": "Lento y controlado (especialmente excéntrico)",
+                "principles.tempo.why": "Maximiza la fuerza muscular interna; evita el impulso",
+                "principles.progressive.name": "Sobrecarga Progresiva",
+                "principles.progressive.rec": "Aumentar sistemáticamente la resistencia con el tiempo",
+                "principles.progressive.why": "El desafío continuo impulsa la adaptación continua",
+                "principles.variety.name": "Variedad de Ejercicios",
+                "principles.variety.rec": "Múltiples ejercicios por músculo para diferentes funciones",
+                "principles.variety.why": "Estimula todos los compartimentos neuromusculares",
+                "principles.test.title": "✅ La Prueba de Caída de Fuerza del 50%",
+                "principles.test.desc": "Después de 90-120 segundos de TUT efectivo, NO deberías poder hacer 2-3 reps con el 50% de tu peso inicial. Ejemplo: Empiezas con 100kg → Después de serie correcta, no puedes hacer 2-3 reps con 50kg.",
+                "planning.title": "Planificación Semanal del Entrenamiento",
+                "planning.frequency.title": "Frecuencia de Entrenamiento",
+                "planning.frequency.point1": "Entrena cada grupo muscular con suficiente frecuencia para acumular NBIL positivo",
+                "planning.frequency.point2": "La elevación de MPS dura hasta 72 horas post-entrenamiento",
+                "planning.frequency.point3": "Los mayores pueden necesitar más volumen/frecuencia para mantener la hipertrofia",
+                "planning.frequency.point4": "1 sesión/semana con 3 series puede incluso llevar a crecimiento continuo",
+                "planning.split.title": "Split vs. Cuerpo Completo",
+                "planning.split.key": "¡La forma organizativa es SECUNDARIA - el estímulo adecuado es lo que importa!",
+                "planning.split.full": "Cuerpo Completo",
+                "planning.split.full.desc": "Menos sesiones/semana, más largas cada una",
+                "planning.split.splitr": "Rutina Split",
+                "planning.split.splitr.desc": "Más sesiones/semana, más variedad de ejercicios por músculo",
+                "planning.concurrent.title": "⚠️ Combinar Fuerza & Cardio (Efecto de Interferencia)",
+                "planning.concurrent.same.title": "Mismo Día - Sesiones Diferentes",
+                "planning.concurrent.same.point1": "• Separar al menos 3 horas para mismos grupos musculares",
+                "planning.concurrent.same.point2": "• HIIT por la mañana → Fuerza por la tarde",
+                "planning.concurrent.session.title": "Misma Sesión",
+                "planning.concurrent.session.point1": "• Cardio de baja intensidad: ANTES de fuerza",
+                "planning.concurrent.session.point2": "• HIIT + Split: DIFERENTES grupos musculares; fuerza primero",
+                "execution.title": "Ejecución de Ejercicios",
+                "execution.contractions.title": "Tres Tipos de Contracción",
+                "execution.contractions.mio": "Miométrica (Concéntrica)",
+                "execution.contractions.mio.desc": "El músculo se acorta mientras produce fuerza",
+                "execution.contractions.plio": "Pliométrica (Excéntrica)",
+                "execution.contractions.plio.desc": "El músculo se alarga mientras produce fuerza - ¡Potencial de fuerza MÁXIMO!",
+                "execution.contractions.iso": "Isométrica",
+                "execution.contractions.iso.desc": "El músculo produce fuerza sin cambio de longitud",
+                "execution.speed.title": "Velocidad de Movimiento",
+                "execution.speed.con": "Concéntrica (levantar)",
+                "execution.speed.con.desc": "Lento - maximiza la fuerza interna",
+                "execution.speed.ecc": "Excéntrica (bajar)",
+                "execution.speed.ecc.desc": "Lento & controlado (ej: 10 seg negativo)",
+                "execution.speed.pause": "Posición Estirada",
+                "execution.speed.pause.desc": "Mantener isométrico 2 segundos",
+                "execution.rom.title": "Rango de Movimiento",
+                "execution.rom.full": "✓ ROM completo a través de todo el movimiento",
+                "execution.rom.stretch": "✓ Entrenar en longitudes musculares \"inusualmente largas\"",
+                "execution.rom.time": "✓ Mínimo 12 seg total en posición estirada",
+                "execution.rom.avoid": "✗ Evitar impulso/balanceo",
+                "execution.selection.title": "Criterios de Selección de Ejercicios",
+                "execution.selection.feel": "Sentir el Músculo",
+                "execution.selection.feel.desc": "Elige ejercicios donde sientas más el músculo objetivo",
+                "execution.selection.function": "Todas las Funciones",
+                "execution.selection.function.desc": "Entrena los músculos en todas sus tareas de movimiento",
+                "execution.selection.safety": "Seguridad Primero",
+                "execution.selection.safety.desc": "Prioriza la fatiga muscular segura y eficiente",
+                "execution.selection.individual": "Ajuste Individual",
+                "execution.selection.individual.desc": "No hay ejercicio \"mejor\" - depende de TU anatomía",
+                "recovery.title": "Recuperación & Regeneración",
+                "recovery.facts.title": "Datos Clave de Recuperación",
+                "recovery.facts.weeks": "⏰ La recuperación muscular completa del microtrauma puede tomar SEMANAS (aunque las agujetas desaparezcan en 4 días)",
+                "recovery.facts.mps": "📈 La elevación de MPS dura hasta 72 horas post-entrenamiento",
+                "recovery.facts.sore": "⚠️ ¡Entrenar intensamente músculos adoloridos puede reemplazar músculo con tejido graso/conectivo!",
+                "recovery.overtraining.title": "⚠️ Señales de Sobreentrenamiento",
+                "recovery.overtraining.sign1": "Síntesis proteica reducida",
+                "recovery.overtraining.sign2": "Meseta o disminución del rendimiento",
+                "recovery.overtraining.sign3": "Fatiga crónica & agotamiento",
+                "recovery.overtraining.sign4": "Mayor susceptibilidad a infecciones",
+                "recovery.overtraining.sign5": "Mayor riesgo de lesiones",
+                "recovery.deload.title": "✅ Estrategias de Recuperación",
+                "recovery.deload.sore.title": "Cuando Hay Agujetas",
+                "recovery.deload.sore.desc": "Solo actividad ligera, concéntrica (ej: bici suave). Evita la misma intensidad que causó las agujetas.",
+                "recovery.deload.maintain.title": "Fase de Mantenimiento",
+                "recovery.deload.maintain.desc": "¡Incluso 1/9 del volumen original (1 sesión/semana, 1 serie/ejercicio) puede MANTENER las ganancias por 32+ semanas!",
+                "recovery.deload.reduced.title": "Crecimiento con Volumen Reducido",
+                "recovery.deload.reduced.desc": "1/3 del volumen (1 sesión/semana, 3 series/ejercicio) aún puede impulsar el crecimiento de fibras Tipo 2.",
+                "nutrition.title": "Nutrición para el Crecimiento Muscular",
+                "nutrition.calc.title": "🧮 Calculadora de Proteínas",
+                "nutrition.calc.weight": "Tu Peso Corporal (kg)",
+                "nutrition.calc.age": "Grupo de Edad",
+                "nutrition.calc.young": "Adulto Joven (18-50)",
+                "nutrition.calc.senior": "Mayor (50+)",
+                "nutrition.calc.button": "Calcular",
+                "nutrition.calc.daily": "Proteína Diaria",
+                "nutrition.calc.permeal": "Por Comida",
+                "nutrition.calc.presleep": "Antes de Dormir",
+                "nutrition.protein.title": "Guías de Proteínas",
+                "nutrition.protein.daily": "Total Diario",
+                "nutrition.protein.bm": "masa corporal",
+                "nutrition.protein.meal": "Por Comida (Joven)",
+                "nutrition.protein.mealsenior": "Por Comida (Mayor)",
+                "nutrition.protein.presleep": "Antes de Dormir",
+                "nutrition.protein.presleeptime": "(1-3h antes de acostarse)",
+                "nutrition.protein.spacing": "Espaciado de Comidas",
+                "nutrition.protein.spacingval": "3-5 horas de intervalo",
+                "nutrition.protein.leucine": "Objetivo de Leucina",
+                "nutrition.protein.leucineval": "~2g por comida",
+                "nutrition.timing.title": "Timing Nutricional",
+                "nutrition.timing.pre": "Pre-Entrenamiento",
+                "nutrition.timing.pre.desc": "MPS se suprime durante entrenamiento intenso - proteína justo antes es mayormente ineficaz",
+                "nutrition.timing.post": "Post-Entrenamiento",
+                "nutrition.timing.post.desc": "Consumir proteína inmediatamente después del entrenamiento para efecto MPS sinérgico",
+                "nutrition.timing.carbs": "Carbohidratos",
+                "nutrition.timing.carbs.desc": "No requeridos para MPS si la proteína es suficiente. Rol principal: reposición de glucógeno (1g/kg/hora post-entrenamiento)",
+                "nutrition.quality.title": "📊 La Calidad de la Proteína Importa",
+                "nutrition.quality.desc": "Prioriza fuentes de alta calidad con puntuaciones DIAAS altas. Las proteínas lácteas generalmente puntúan mejor que las vegetales. Elige productos naturales sin aditivos innecesarios. Para dietas vegetales, pueden necesitarse cantidades mayores.",
+                "mistakes.title": "Errores Comunes a Evitar",
+                "mistakes.training.title": "🏋️ Errores de Entrenamiento",
+                "mistakes.training.m1": "Usar impulso en lugar de movimiento controlado",
+                "mistakes.training.m2": "Creer que los \"ejercicios básicos\" son universalmente los mejores",
+                "mistakes.training.m3": "Esperar que el entrenamiento rápido haga los músculos más rápidos",
+                "mistakes.training.m4": "Estirar para prevenir agujetas (no efectivo)",
+                "mistakes.training.m5": "Entrenar intensamente con agujetas",
+                "mistakes.training.m6": "Enfocarse en repeticiones en lugar del tiempo bajo tensión",
+                "mistakes.training.m7": "Copiar ciegamente programas de atletas de élite",
+                "mistakes.nutrition.title": "🥗 Errores Nutricionales",
+                "mistakes.nutrition.m1": "Asumir que aumento de peso = ganancia muscular",
+                "mistakes.nutrition.m2": "Creer en la reducción localizada (quemar grasa local)",
+                "mistakes.nutrition.m3": "Subestimar las necesidades de proteína",
+                "mistakes.nutrition.m4": "Depender de los mass gainers (a menudo llevan a grasa)",
+                "mistakes.nutrition.m5": "Proteína durante entrenamiento intenso",
+                "mistakes.nutrition.m6": "Pensar que los carbohidratos son esenciales para MPS",
+                "mistakes.recovery.title": "😴 Errores de Recuperación",
+                "mistakes.recovery.m1": "Recuperación insuficiente entre sesiones",
+                "mistakes.recovery.m2": "Pensar que sin agujetas = recuperación completa",
+                "mistakes.recovery.m3": "No reponer glucógeno después del entrenamiento",
+                "mistakes.recovery.m4": "Creer que \"más siempre es mejor\"",
+                "mistakes.recovery.m5": "Ignorar señales de sobreentrenamiento",
+                "planner.title": "Creador de Planes de Entrenamiento",
+                "planner.settings": "Configuración",
+                "planner.type": "Tipo de Entrenamiento",
+                "planner.fullbody": "Cuerpo Completo",
+                "planner.upperlower": "Split Superior/Inferior",
+                "planner.ppl": "Push/Pull/Piernas",
+                "planner.days": "Días por Semana",
+                "planner.level": "Nivel de Experiencia",
+                "planner.beginner": "Principiante",
+                "planner.intermediate": "Intermedio",
+                "planner.advanced": "Avanzado",
+                "planner.generate": "Generar Plan",
+                "planner.yourplan": "Tu Plan de Entrenamiento",
+                "planner.clickgenerate": "Haz clic en \"Generar Plan\" para crear tu plan de entrenamiento personalizado",
+                "planner.reminders.title": "📌 Recordatorios Clave para Cada Entrenamiento",
+                "planner.reminders.r1": "90-120 seg TUT efectivo por ejercicio",
+                "planner.reminders.r2": "Entrenar hasta el fallo voluntario",
+                "planner.reminders.r3": "2 seg de pausa en posición estirada",
+                "planner.reminders.r4": "Movimiento lento y controlado",
+                "planner.reminders.r5": "Rango de movimiento completo",
+                "planner.reminders.r6": "Sobrecarga progresiva con el tiempo",
+                "planner.reminders.r7": "Proteína inmediatamente post-entrenamiento",
+                "planner.reminders.r8": "Respetar las necesidades de recuperación",
+                "footer.based": "Basado en \"MuskelRevolution\" del Prof. Dr. Marco Toigo",
+                "footer.disclaimer": "Esta guía resume los principios científicos del libro. Siempre consulta a un profesional de la salud antes de comenzar cualquier programa de entrenamiento.",
+                "planner.day": "Día",
+                "planner.rest": "Día de Descanso",
+                "planner.exercises": "ejercicios",
+                "planner.sets": "series",
+                "planner.tut": "TUT: 90-120s"
+            }
+        };
+
+        let currentLang = 'en';
+
+        // Navigation items
+        const navItems = [
+            { id: 'overview', key: 'nav.overview' },
+            { id: 'science', key: 'nav.science' },
+            { id: 'principles', key: 'nav.principles' },
+            { id: 'planning', key: 'nav.planning' },
+            { id: 'execution', key: 'nav.execution' },
+            { id: 'recovery', key: 'nav.recovery' },
+            { id: 'nutrition', key: 'nav.nutrition' },
+            { id: 'mistakes', key: 'nav.mistakes' },
+            { id: 'planner', key: 'nav.planner' }
+        ];
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            buildNavigation();
+        }
+
+        function buildNavigation() {
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileNav = document.getElementById('mobile-nav');
+            
+            const navHTML = navItems.map(item => 
+                `<li><a href="#${item.id}" class="text-sm">${translations[currentLang][item.key]}</a></li>`
+            ).join('');
+            
+            desktopNav.innerHTML = navHTML;
+            mobileNav.innerHTML = navHTML;
+        }
+
+        function updateDaysLabel() {
+            document.getElementById('daysLabel').textContent = document.getElementById('daysPerWeek').value;
+        }
+
+        function calculateProtein() {
+            const weight = parseFloat(document.getElementById('bodyWeight').value);
+            const ageGroup = document.getElementById('ageGroup').value;
+            
+            const dailyMin = Math.round(weight * 1.6);
+            const dailyMax = Math.round(weight * 2.2);
+            
+            let perMeal, preSleep;
+            if (ageGroup === 'young') {
+                perMeal = Math.round(weight * 0.3);
+            } else {
+                perMeal = Math.round(weight * 0.5);
+            }
+            preSleep = Math.max(40, Math.round(weight * 0.3));
+            
+            document.getElementById('dailyProtein').textContent = `${dailyMin}-${dailyMax}g`;
+            document.getElementById('perMealProtein').textContent = `${perMeal}g`;
+            document.getElementById('preSleepProtein').textContent = `${preSleep}g`;
+            document.getElementById('proteinResult').classList.remove('hidden');
+        }
+
+        function generatePlan() {
+            const type = document.getElementById('trainingType').value;
+            const days = parseInt(document.getElementById('daysPerWeek').value);
+            const level = document.getElementById('expLevel').value;
+            
+            const t = translations[currentLang];
+            
+            const exercises = {
+                en: {
+                    push: ['Bench Press', 'Overhead Press', 'Dips', 'Tricep Extensions', 'Lateral Raises'],
+                    pull: ['Pull-ups/Lat Pulldown', 'Rows', 'Face Pulls', 'Bicep Curls', 'Rear Delt Flyes'],
+                    legs: ['Squats', 'Romanian Deadlifts', 'Leg Press', 'Leg Curls', 'Calf Raises'],
+                    upper: ['Bench Press', 'Rows', 'Overhead Press', 'Pull-ups', 'Bicep Curls', 'Tricep Extensions'],
+                    lower: ['Squats', 'Romanian Deadlifts', 'Leg Press', 'Leg Curls', 'Calf Raises', 'Hip Thrusts'],
+                    fullbody: ['Squats', 'Bench Press', 'Rows', 'Overhead Press', 'Romanian Deadlifts', 'Pull-ups']
+                },
+                de: {
+                    push: ['Bankdrücken', 'Schulterdrücken', 'Dips', 'Trizepsdrücken', 'Seitheben'],
+                    pull: ['Klimmzüge/Latzug', 'Rudern', 'Face Pulls', 'Bizepscurls', 'Reverse Flys'],
+                    legs: ['Kniebeugen', 'Rumänisches Kreuzheben', 'Beinpresse', 'Beincurls', 'Wadenheben'],
+                    upper: ['Bankdrücken', 'Rudern', 'Schulterdrücken', 'Klimmzüge', 'Bizepscurls', 'Trizepsdrücken'],
+                    lower: ['Kniebeugen', 'Rumänisches Kreuzheben', 'Beinpresse', 'Beincurls', 'Wadenheben', 'Hip Thrusts'],
+                    fullbody: ['Kniebeugen', 'Bankdrücken', 'Rudern', 'Schulterdrücken', 'Rumänisches Kreuzheben', 'Klimmzüge']
+                },
+                fr: {
+                    push: ['Développé couché', 'Développé épaules', 'Dips', 'Extensions triceps', 'Élévations latérales'],
+                    pull: ['Tractions/Tirage', 'Rowing', 'Face Pulls', 'Curls biceps', 'Oiseau'],
+                    legs: ['Squats', 'Soulevé de terre roumain', 'Presse à cuisses', 'Leg curls', 'Mollets'],
+                    upper: ['Développé couché', 'Rowing', 'Développé épaules', 'Tractions', 'Curls biceps', 'Extensions triceps'],
+                    lower: ['Squats', 'Soulevé de terre roumain', 'Presse à cuisses', 'Leg curls', 'Mollets', 'Hip Thrusts'],
+                    fullbody: ['Squats', 'Développé couché', 'Rowing', 'Développé épaules', 'Soulevé de terre roumain', 'Tractions']
+                },
+                it: {
+                    push: ['Panca piana', 'Lento avanti', 'Dips', 'Estensioni tricipiti', 'Alzate laterali'],
+                    pull: ['Trazioni/Lat machine', 'Rematore', 'Face Pulls', 'Curl bicipiti', 'Alzate posteriori'],
+                    legs: ['Squat', 'Stacco rumeno', 'Leg press', 'Leg curl', 'Calf raise'],
+                    upper: ['Panca piana', 'Rematore', 'Lento avanti', 'Trazioni', 'Curl bicipiti', 'Estensioni tricipiti'],
+                    lower: ['Squat', 'Stacco rumeno', 'Leg press', 'Leg curl', 'Calf raise', 'Hip Thrust'],
+                    fullbody: ['Squat', 'Panca piana', 'Rematore', 'Lento avanti', 'Stacco rumeno', 'Trazioni']
+                },
+                es: {
+                    push: ['Press de banca', 'Press militar', 'Fondos', 'Extensiones de tríceps', 'Elevaciones laterales'],
+                    pull: ['Dominadas/Jalón', 'Remo', 'Face Pulls', 'Curl de bíceps', 'Elevaciones posteriores'],
+                    legs: ['Sentadillas', 'Peso muerto rumano', 'Prensa de piernas', 'Curl de piernas', 'Elevación de talones'],
+                    upper: ['Press de banca', 'Remo', 'Press militar', 'Dominadas', 'Curl de bíceps', 'Extensiones de tríceps'],
+                    lower: ['Sentadillas', 'Peso muerto rumano', 'Prensa de piernas', 'Curl de piernas', 'Elevación de talones', 'Hip Thrust'],
+                    fullbody: ['Sentadillas', 'Press de banca', 'Remo', 'Press militar', 'Peso muerto rumano', 'Dominadas']
+                }
+            };
+
+            const setsPerExercise = level === 'beginner' ? 2 : level === 'intermediate' ? 3 : 4;
+            const exList = exercises[currentLang] || exercises.en;
+            
+            let planHTML = '<div class="space-y-4">';
+            
+            const weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            
+            if (type === 'fullbody') {
+                const spacing = Math.floor(7 / days);
+                let trainingDays = [];
+                for (let i = 0; i < days; i++) {
+                    trainingDays.push(i * spacing);
+                }
+                
+                weekDays.forEach((day, idx) => {
+                    const isTraining = trainingDays.includes(idx);
+                    planHTML += `
+                        <div class="p-4 rounded ${isTraining ? 'bg-primary/20 border-l-4 border-primary' : 'bg-base-100'}">
+                            <strong>${t['planner.day']} ${idx + 1} (${day})</strong>: 
+                            ${isTraining ? 
+                                `<span class="badge badge-primary">${t['planner.fullbody']}</span>
+                                <div class="mt-2 text-sm">
+                                    ${exList.fullbody.map(ex => `<div>• ${ex} - ${setsPerExercise} ${t['planner.sets']} (${t['planner.tut']})</div>`).join('')}
+                                </div>` 
+                                : `<span class="badge badge-ghost">${t['planner.rest']}</span>`}
+                        </div>`;
+                });
+            } else if (type === 'upper-lower') {
+                const schedule = days >= 4 ? ['upper', 'lower', 'rest', 'upper', 'lower', 'rest', 'rest'] : ['upper', 'rest', 'lower', 'rest', 'upper', 'rest', 'rest'];
+                
+                weekDays.forEach((day, idx) => {
+                    const workout = schedule[idx];
+                    const isTraining = workout !== 'rest';
+                    planHTML += `
+                        <div class="p-4 rounded ${isTraining ? 'bg-secondary/20 border-l-4 border-secondary' : 'bg-base-100'}">
+                            <strong>${t['planner.day']} ${idx + 1} (${day})</strong>: 
+                            ${isTraining ? 
+                                `<span class="badge badge-secondary">${workout === 'upper' ? 'Upper Body' : 'Lower Body'}</span>
+                                <div class="mt-2 text-sm">
+                                    ${exList[workout].map(ex => `<div>• ${ex} - ${setsPerExercise} ${t['planner.sets']} (${t['planner.tut']})</div>`).join('')}
+                                </div>` 
+                                : `<span class="badge badge-ghost">${t['planner.rest']}</span>`}
+                        </div>`;
+                });
+            } else { // PPL
+                const schedule = days >= 6 ? ['push', 'pull', 'legs', 'push', 'pull', 'legs', 'rest'] : ['push', 'pull', 'legs', 'rest', 'push', 'rest', 'rest'];
+                
+                const colors = { push: 'primary', pull: 'secondary', legs: 'accent' };
+                
+                weekDays.forEach((day, idx) => {
+                    const workout = schedule[idx];
+                    const isTraining = workout !== 'rest';
+                    planHTML += `
+                        <div class="p-4 rounded ${isTraining ? `bg-${colors[workout]}/20 border-l-4 border-${colors[workout]}` : 'bg-base-100'}">
+                            <strong>${t['planner.day']} ${idx + 1} (${day})</strong>: 
+                            ${isTraining ? 
+                                `<span class="badge badge-${colors[workout]}">${workout.charAt(0).toUpperCase() + workout.slice(1)}</span>
+                                <div class="mt-2 text-sm">
+                                    ${exList[workout].map(ex => `<div>• ${ex} - ${setsPerExercise} ${t['planner.sets']} (${t['planner.tut']})</div>`).join('')}
+                                </div>` 
+                                : `<span class="badge badge-ghost">${t['planner.rest']}</span>`}
+                        </div>`;
+                });
+            }
+            
+            planHTML += '</div>';
+            document.getElementById('generatedPlan').innerHTML = planHTML;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            buildNavigation();
+            changeLanguage('en');
+        });
+    </script>
+</body>
+</html>
